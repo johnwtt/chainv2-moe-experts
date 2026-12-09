@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+*.pt
+*.safetensors
+*.csv
+*.jsonl
+.env
+.venv/
+.gitnexus/
+*.egg-info/
