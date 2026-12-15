@@ -1,0 +1,733 @@
+{
+  "source": "clickhouse:idslab_ml.flows",
+  "neo4j": {
+    "status": "unavailable",
+    "detail": "Command '['docker', 'exec', 'idslab-neo4j', 'cypher-shell', '-u', 'neo4j', '-p', 'vnpt1234', 'RETURN 1']' timed out after 10 seconds"
+  },
+  "policy": {
+    "encoder": "answerdotai/ModernBERT-base",
+    "classes": [
+      "benign",
+      "brute_force",
+      "c2_tasking_beacon",
+      "exfiltration",
+      "exploitation",
+      "l2_attack",
+      "lateral_movement",
+      "recon_scan"
+    ],
+    "specialists": [
+      "c2_tasking_beacon",
+      "exfiltration",
+      "lateral_movement"
+    ],
+    "long": true,
+    "maxlen": 384,
+    "drop": [
+      "TCP_WIN_MAX_IN",
+      "TCP_WIN_MAX_OUT"
+    ],
+    "mitigate": true,
+    "load_aug": 16.0,
+    "edr_dropout": 0.25,
+    "seed": 42,
+    "global_q": 0.995,
+    "spec_q": 0.9985,
+    "global_threshold": 0.6141437292098999,
+    "specialist_thresholds": {
+      "c2_tasking_beacon": 1.3998594284057617,
+      "exfiltration": -5.062516212463379,
+      "lateral_movement": -4.334471702575684
+    },
+    "cal_benign": 241894,
+    "cal_union_far": 0.02400224891894797,
+    "train": [
+      "ent/benignTLS1/span",
+      "ent/benignTLS1/erspan",
+      "ent/benignTLS2/span",
+      "ent/benignTLS2/erspan",
+      "ent/benignTLS3/span",
+      "ent/benignTLS3/erspan",
+      "ent/benignHeavy1/span",
+      "ent/benignHeavy1/erspan",
+      "ent/entA/span",
+      "ent/entA/erspan",
+      "ent/entB/span",
+      "ent/entB/erspan",
+      "ent/entC/span",
+      "ent/entC/erspan",
+      "ent/entD/span",
+      "ent/entD/erspan",
+      "ent/entE_art_audit/span",
+      "ent/entE_art_audit/erspan",
+      "ent/entE_breach1/span",
+      "ent/entE_breach1/erspan",
+      "ent/entE_breach2/span",
+      "ent/entE_breach2/erspan",
+      "ent/entE_caldera_audit/span",
+      "ent/entE_caldera_audit/erspan",
+      "ent/entE_dyn_atk1_ws23/span",
+      "ent/entE_dyn_atk1_ws23/erspan",
+      "ent/entE_full_caldera_atk2_ws26/span",
+      "ent/entE_full_caldera_atk2_ws26/erspan",
+      "ent/pilot1/span",
+      "ent/pilot1/erspan"
+    ]
+  },
+  "inputs": {
+    "ent/benignTLS1/span": {
+      "query": "SELECT row_id, IPV4_SRC_ADDR, L4_SRC_PORT, IPV4_DST_ADDR, L4_DST_PORT, PROTOCOL, L7_PROTO, IN_BYTES, IN_PKTS, OUT_BYTES, OUT_PKTS, TCP_FLAGS, CLIENT_TCP_FLAGS, SERVER_TCP_FLAGS, FLOW_DURATION_MILLISECONDS, DURATION_IN, DURATION_OUT, MIN_TTL, MAX_TTL, LONGEST_FLOW_PKT, SHORTEST_FLOW_PKT, MIN_IP_PKT_LEN, MAX_IP_PKT_LEN, SRC_TO_DST_SECOND_BYTES, DST_TO_SRC_SECOND_BYTES, RETRANSMITTED_IN_BYTES, RETRANSMITTED_IN_PKTS, RETRANSMITTED_OUT_BYTES, RETRANSMITTED_OUT_PKTS, SRC_TO_DST_AVG_THROUGHPUT, DST_TO_SRC_AVG_THROUGHPUT, NUM_PKTS_UP_TO_128_BYTES, NUM_PKTS_128_TO_256_BYTES, NUM_PKTS_256_TO_512_BYTES, NUM_PKTS_512_TO_1024_BYTES, NUM_PKTS_1024_TO_1514_BYTES, TCP_WIN_MAX_IN, TCP_WIN_MAX_OUT, ICMP_TYPE, ICMP_IPV4_TYPE, DNS_QUERY_ID, DNS_QUERY_TYPE, DNS_TTL_ANSWER, FTP_COMMAND_RET_CODE, FLOW_START, Label, Attack, Scenario, family, edr_seen, edr_anc_out, edr_tree_hosts, edr_par_spawn, edr_self_conns, edr_age, edr_in_seen, edr_in_spawn, edr_in_fanin, edr_rem_anc FROM idslab_ml.flows WHERE capture = 'ent/benignTLS1/span' ORDER BY row_id FORMAT TSVWithNames",
+      "rows": 11383,
+      "sha256_canonical_csv": "e378f4f8cd29a523de5bbe5c0f53d9fe4b22671658dceb7cfae67a184cd16bdf",
+      "family_counts": {
+        "benign": 11383
+      }
+    },
+    "ent/benignTLS1/erspan": {
+      "query": "SELECT row_id, IPV4_SRC_ADDR, L4_SRC_PORT, IPV4_DST_ADDR, L4_DST_PORT, PROTOCOL, L7_PROTO, IN_BYTES, IN_PKTS, OUT_BYTES, OUT_PKTS, TCP_FLAGS, CLIENT_TCP_FLAGS, SERVER_TCP_FLAGS, FLOW_DURATION_MILLISECONDS, DURATION_IN, DURATION_OUT, MIN_TTL, MAX_TTL, LONGEST_FLOW_PKT, SHORTEST_FLOW_PKT, MIN_IP_PKT_LEN, MAX_IP_PKT_LEN, SRC_TO_DST_SECOND_BYTES, DST_TO_SRC_SECOND_BYTES, RETRANSMITTED_IN_BYTES, RETRANSMITTED_IN_PKTS, RETRANSMITTED_OUT_BYTES, RETRANSMITTED_OUT_PKTS, SRC_TO_DST_AVG_THROUGHPUT, DST_TO_SRC_AVG_THROUGHPUT, NUM_PKTS_UP_TO_128_BYTES, NUM_PKTS_128_TO_256_BYTES, NUM_PKTS_256_TO_512_BYTES, NUM_PKTS_512_TO_1024_BYTES, NUM_PKTS_1024_TO_1514_BYTES, TCP_WIN_MAX_IN, TCP_WIN_MAX_OUT, ICMP_TYPE, ICMP_IPV4_TYPE, DNS_QUERY_ID, DNS_QUERY_TYPE, DNS_TTL_ANSWER, FTP_COMMAND_RET_CODE, FLOW_START, Label, Attack, Scenario, family, edr_seen, edr_anc_out, edr_tree_hosts, edr_par_spawn, edr_self_conns, edr_age, edr_in_seen, edr_in_spawn, edr_in_fanin, edr_rem_anc FROM idslab_ml.flows WHERE capture = 'ent/benignTLS1/erspan' ORDER BY row_id FORMAT TSVWithNames",
+      "rows": 11383,
+      "sha256_canonical_csv": "cc509556d60a737e46412dd8498a79e4af1c2946e29c44387c37f4b966af374e",
+      "family_counts": {
+        "benign": 11383
+      }
+    },
+    "ent/benignTLS2/span": {
+      "query": "SELECT row_id, IPV4_SRC_ADDR, L4_SRC_PORT, IPV4_DST_ADDR, L4_DST_PORT, PROTOCOL, L7_PROTO, IN_BYTES, IN_PKTS, OUT_BYTES, OUT_PKTS, TCP_FLAGS, CLIENT_TCP_FLAGS, SERVER_TCP_FLAGS, FLOW_DURATION_MILLISECONDS, DURATION_IN, DURATION_OUT, MIN_TTL, MAX_TTL, LONGEST_FLOW_PKT, SHORTEST_FLOW_PKT, MIN_IP_PKT_LEN, MAX_IP_PKT_LEN, SRC_TO_DST_SECOND_BYTES, DST_TO_SRC_SECOND_BYTES, RETRANSMITTED_IN_BYTES, RETRANSMITTED_IN_PKTS, RETRANSMITTED_OUT_BYTES, RETRANSMITTED_OUT_PKTS, SRC_TO_DST_AVG_THROUGHPUT, DST_TO_SRC_AVG_THROUGHPUT, NUM_PKTS_UP_TO_128_BYTES, NUM_PKTS_128_TO_256_BYTES, NUM_PKTS_256_TO_512_BYTES, NUM_PKTS_512_TO_1024_BYTES, NUM_PKTS_1024_TO_1514_BYTES, TCP_WIN_MAX_IN, TCP_WIN_MAX_OUT, ICMP_TYPE, ICMP_IPV4_TYPE, DNS_QUERY_ID, DNS_QUERY_TYPE, DNS_TTL_ANSWER, FTP_COMMAND_RET_CODE, FLOW_START, Label, Attack, Scenario, family, edr_seen, edr_anc_out, edr_tree_hosts, edr_par_spawn, edr_self_conns, edr_age, edr_in_seen, edr_in_spawn, edr_in_fanin, edr_rem_anc FROM idslab_ml.flows WHERE capture = 'ent/benignTLS2/span' ORDER BY row_id FORMAT TSVWithNames",
+      "rows": 37091,
+      "sha256_canonical_csv": "bffc09c351f415ad7c1916814c2fddd6974e38a0d951843332529cdcf34d8e8b",
+      "family_counts": {
+        "benign": 37091
+      }
+    },
+    "ent/benignTLS2/erspan": {
+      "query": "SELECT row_id, IPV4_SRC_ADDR, L4_SRC_PORT, IPV4_DST_ADDR, L4_DST_PORT, PROTOCOL, L7_PROTO, IN_BYTES, IN_PKTS, OUT_BYTES, OUT_PKTS, TCP_FLAGS, CLIENT_TCP_FLAGS, SERVER_TCP_FLAGS, FLOW_DURATION_MILLISECONDS, DURATION_IN, DURATION_OUT, MIN_TTL, MAX_TTL, LONGEST_FLOW_PKT, SHORTEST_FLOW_PKT, MIN_IP_PKT_LEN, MAX_IP_PKT_LEN, SRC_TO_DST_SECOND_BYTES, DST_TO_SRC_SECOND_BYTES, RETRANSMITTED_IN_BYTES, RETRANSMITTED_IN_PKTS, RETRANSMITTED_OUT_BYTES, RETRANSMITTED_OUT_PKTS, SRC_TO_DST_AVG_THROUGHPUT, DST_TO_SRC_AVG_THROUGHPUT, NUM_PKTS_UP_TO_128_BYTES, NUM_PKTS_128_TO_256_BYTES, NUM_PKTS_256_TO_512_BYTES, NUM_PKTS_512_TO_1024_BYTES, NUM_PKTS_1024_TO_1514_BYTES, TCP_WIN_MAX_IN, TCP_WIN_MAX_OUT, ICMP_TYPE, ICMP_IPV4_TYPE, DNS_QUERY_ID, DNS_QUERY_TYPE, DNS_TTL_ANSWER, FTP_COMMAND_RET_CODE, FLOW_START, Label, Attack, Scenario, family, edr_seen, edr_anc_out, edr_tree_hosts, edr_par_spawn, edr_self_conns, edr_age, edr_in_seen, edr_in_spawn, edr_in_fanin, edr_rem_anc FROM idslab_ml.flows WHERE capture = 'ent/benignTLS2/erspan' ORDER BY row_id FORMAT TSVWithNames",
+      "rows": 37087,
+      "sha256_canonical_csv": "3c21e23e8e207729ca194ff8fcfac5fa1399e681b1844ae253871140f77777b8",
+      "family_counts": {
+        "benign": 37087
+      }
+    },
+    "ent/benignTLS3/span": {
+      "query": "SELECT row_id, IPV4_SRC_ADDR, L4_SRC_PORT, IPV4_DST_ADDR, L4_DST_PORT, PROTOCOL, L7_PROTO, IN_BYTES, IN_PKTS, OUT_BYTES, OUT_PKTS, TCP_FLAGS, CLIENT_TCP_FLAGS, SERVER_TCP_FLAGS, FLOW_DURATION_MILLISECONDS, DURATION_IN, DURATION_OUT, MIN_TTL, MAX_TTL, LONGEST_FLOW_PKT, SHORTEST_FLOW_PKT, MIN_IP_PKT_LEN, MAX_IP_PKT_LEN, SRC_TO_DST_SECOND_BYTES, DST_TO_SRC_SECOND_BYTES, RETRANSMITTED_IN_BYTES, RETRANSMITTED_IN_PKTS, RETRANSMITTED_OUT_BYTES, RETRANSMITTED_OUT_PKTS, SRC_TO_DST_AVG_THROUGHPUT, DST_TO_SRC_AVG_THROUGHPUT, NUM_PKTS_UP_TO_128_BYTES, NUM_PKTS_128_TO_256_BYTES, NUM_PKTS_256_TO_512_BYTES, NUM_PKTS_512_TO_1024_BYTES, NUM_PKTS_1024_TO_1514_BYTES, TCP_WIN_MAX_IN, TCP_WIN_MAX_OUT, ICMP_TYPE, ICMP_IPV4_TYPE, DNS_QUERY_ID, DNS_QUERY_TYPE, DNS_TTL_ANSWER, FTP_COMMAND_RET_CODE, FLOW_START, Label, Attack, Scenario, family, edr_seen, edr_anc_out, edr_tree_hosts, edr_par_spawn, edr_self_conns, edr_age, edr_in_seen, edr_in_spawn, edr_in_fanin, edr_rem_anc FROM idslab_ml.flows WHERE capture = 'ent/benignTLS3/span' ORDER BY row_id FORMAT TSVWithNames",
+      "rows": 24379,
+      "sha256_canonical_csv": "d620e084b207613cc14754cda65d74aa8097b85460f835ef545cc97d7c8658be",
+      "family_counts": {
+        "benign": 24379
+      }
+    },
+    "ent/benignTLS3/erspan": {
+      "query": "SELECT row_id, IPV4_SRC_ADDR, L4_SRC_PORT, IPV4_DST_ADDR, L4_DST_PORT, PROTOCOL, L7_PROTO, IN_BYTES, IN_PKTS, OUT_BYTES, OUT_PKTS, TCP_FLAGS, CLIENT_TCP_FLAGS, SERVER_TCP_FLAGS, FLOW_DURATION_MILLISECONDS, DURATION_IN, DURATION_OUT, MIN_TTL, MAX_TTL, LONGEST_FLOW_PKT, SHORTEST_FLOW_PKT, MIN_IP_PKT_LEN, MAX_IP_PKT_LEN, SRC_TO_DST_SECOND_BYTES, DST_TO_SRC_SECOND_BYTES, RETRANSMITTED_IN_BYTES, RETRANSMITTED_IN_PKTS, RETRANSMITTED_OUT_BYTES, RETRANSMITTED_OUT_PKTS, SRC_TO_DST_AVG_THROUGHPUT, DST_TO_SRC_AVG_THROUGHPUT, NUM_PKTS_UP_TO_128_BYTES, NUM_PKTS_128_TO_256_BYTES, NUM_PKTS_256_TO_512_BYTES, NUM_PKTS_512_TO_1024_BYTES, NUM_PKTS_1024_TO_1514_BYTES, TCP_WIN_MAX_IN, TCP_WIN_MAX_OUT, ICMP_TYPE, ICMP_IPV4_TYPE, DNS_QUERY_ID, DNS_QUERY_TYPE, DNS_TTL_ANSWER, FTP_COMMAND_RET_CODE, FLOW_START, Label, Attack, Scenario, family, edr_seen, edr_anc_out, edr_tree_hosts, edr_par_spawn, edr_self_conns, edr_age, edr_in_seen, edr_in_spawn, edr_in_fanin, edr_rem_anc FROM idslab_ml.flows WHERE capture = 'ent/benignTLS3/erspan' ORDER BY row_id FORMAT TSVWithNames",
+      "rows": 24375,
+      "sha256_canonical_csv": "ad96f83fbbc898a5b369c2cee1ced997e158355407732ef379af7a59e7c073c5",
+      "family_counts": {
+        "benign": 24375
+      }
+    },
+    "ent/benignHeavy1/span": {
+      "query": "SELECT row_id, IPV4_SRC_ADDR, L4_SRC_PORT, IPV4_DST_ADDR, L4_DST_PORT, PROTOCOL, L7_PROTO, IN_BYTES, IN_PKTS, OUT_BYTES, OUT_PKTS, TCP_FLAGS, CLIENT_TCP_FLAGS, SERVER_TCP_FLAGS, FLOW_DURATION_MILLISECONDS, DURATION_IN, DURATION_OUT, MIN_TTL, MAX_TTL, LONGEST_FLOW_PKT, SHORTEST_FLOW_PKT, MIN_IP_PKT_LEN, MAX_IP_PKT_LEN, SRC_TO_DST_SECOND_BYTES, DST_TO_SRC_SECOND_BYTES, RETRANSMITTED_IN_BYTES, RETRANSMITTED_IN_PKTS, RETRANSMITTED_OUT_BYTES, RETRANSMITTED_OUT_PKTS, SRC_TO_DST_AVG_THROUGHPUT, DST_TO_SRC_AVG_THROUGHPUT, NUM_PKTS_UP_TO_128_BYTES, NUM_PKTS_128_TO_256_BYTES, NUM_PKTS_256_TO_512_BYTES, NUM_PKTS_512_TO_1024_BYTES, NUM_PKTS_1024_TO_1514_BYTES, TCP_WIN_MAX_IN, TCP_WIN_MAX_OUT, ICMP_TYPE, ICMP_IPV4_TYPE, DNS_QUERY_ID, DNS_QUERY_TYPE, DNS_TTL_ANSWER, FTP_COMMAND_RET_CODE, FLOW_START, Label, Attack, Scenario, family, edr_seen, edr_anc_out, edr_tree_hosts, edr_par_spawn, edr_self_conns, edr_age, edr_in_seen, edr_in_spawn, edr_in_fanin, edr_rem_anc FROM idslab_ml.flows WHERE capture = 'ent/benignHeavy1/span' ORDER BY row_id FORMAT TSVWithNames",
+      "rows": 296481,
+      "sha256_canonical_csv": "88374076f38ad51bdb673a66680e30c164ba5d6092145aee297d649487d20de7",
+      "family_counts": {
+        "benign": 296481
+      }
+    },
+    "ent/benignHeavy1/erspan": {
+      "query": "SELECT row_id, IPV4_SRC_ADDR, L4_SRC_PORT, IPV4_DST_ADDR, L4_DST_PORT, PROTOCOL, L7_PROTO, IN_BYTES, IN_PKTS, OUT_BYTES, OUT_PKTS, TCP_FLAGS, CLIENT_TCP_FLAGS, SERVER_TCP_FLAGS, FLOW_DURATION_MILLISECONDS, DURATION_IN, DURATION_OUT, MIN_TTL, MAX_TTL, LONGEST_FLOW_PKT, SHORTEST_FLOW_PKT, MIN_IP_PKT_LEN, MAX_IP_PKT_LEN, SRC_TO_DST_SECOND_BYTES, DST_TO_SRC_SECOND_BYTES, RETRANSMITTED_IN_BYTES, RETRANSMITTED_IN_PKTS, RETRANSMITTED_OUT_BYTES, RETRANSMITTED_OUT_PKTS, SRC_TO_DST_AVG_THROUGHPUT, DST_TO_SRC_AVG_THROUGHPUT, NUM_PKTS_UP_TO_128_BYTES, NUM_PKTS_128_TO_256_BYTES, NUM_PKTS_256_TO_512_BYTES, NUM_PKTS_512_TO_1024_BYTES, NUM_PKTS_1024_TO_1514_BYTES, TCP_WIN_MAX_IN, TCP_WIN_MAX_OUT, ICMP_TYPE, ICMP_IPV4_TYPE, DNS_QUERY_ID, DNS_QUERY_TYPE, DNS_TTL_ANSWER, FTP_COMMAND_RET_CODE, FLOW_START, Label, Attack, Scenario, family, edr_seen, edr_anc_out, edr_tree_hosts, edr_par_spawn, edr_self_conns, edr_age, edr_in_seen, edr_in_spawn, edr_in_fanin, edr_rem_anc FROM idslab_ml.flows WHERE capture = 'ent/benignHeavy1/erspan' ORDER BY row_id FORMAT TSVWithNames",
+      "rows": 296484,
+      "sha256_canonical_csv": "b65d030ac34bf4c196870ad6bf7af04359fb240613582ecb03dee9d2b670d663",
+      "family_counts": {
+        "benign": 296484
+      }
+    },
+    "ent/entA/span": {
+      "query": "SELECT row_id, IPV4_SRC_ADDR, L4_SRC_PORT, IPV4_DST_ADDR, L4_DST_PORT, PROTOCOL, L7_PROTO, IN_BYTES, IN_PKTS, OUT_BYTES, OUT_PKTS, TCP_FLAGS, CLIENT_TCP_FLAGS, SERVER_TCP_FLAGS, FLOW_DURATION_MILLISECONDS, DURATION_IN, DURATION_OUT, MIN_TTL, MAX_TTL, LONGEST_FLOW_PKT, SHORTEST_FLOW_PKT, MIN_IP_PKT_LEN, MAX_IP_PKT_LEN, SRC_TO_DST_SECOND_BYTES, DST_TO_SRC_SECOND_BYTES, RETRANSMITTED_IN_BYTES, RETRANSMITTED_IN_PKTS, RETRANSMITTED_OUT_BYTES, RETRANSMITTED_OUT_PKTS, SRC_TO_DST_AVG_THROUGHPUT, DST_TO_SRC_AVG_THROUGHPUT, NUM_PKTS_UP_TO_128_BYTES, NUM_PKTS_128_TO_256_BYTES, NUM_PKTS_256_TO_512_BYTES, NUM_PKTS_512_TO_1024_BYTES, NUM_PKTS_1024_TO_1514_BYTES, TCP_WIN_MAX_IN, TCP_WIN_MAX_OUT, ICMP_TYPE, ICMP_IPV4_TYPE, DNS_QUERY_ID, DNS_QUERY_TYPE, DNS_TTL_ANSWER, FTP_COMMAND_RET_CODE, FLOW_START, Label, Attack, Scenario, family, edr_seen, edr_anc_out, edr_tree_hosts, edr_par_spawn, edr_self_conns, edr_age, edr_in_seen, edr_in_spawn, edr_in_fanin, edr_rem_anc FROM idslab_ml.flows WHERE capture = 'ent/entA/span' ORDER BY row_id FORMAT TSVWithNames",
+      "rows": 27665,
+      "sha256_canonical_csv": "2d0205cd3345c059b4620bd30031f5e145b74b58879df89866d539849d8c342d",
+      "family_counts": {
+        "benign": 14296,
+        "l2_attack": 11954,
+        "recon_scan": 1114,
+        "exfiltration": 208,
+        "c2_tasking_beacon": 42,
+        "brute_force": 33,
+        "lateral_movement": 13,
+        "exploitation": 5
+      }
+    },
+    "ent/entA/erspan": {
+      "query": "SELECT row_id, IPV4_SRC_ADDR, L4_SRC_PORT, IPV4_DST_ADDR, L4_DST_PORT, PROTOCOL, L7_PROTO, IN_BYTES, IN_PKTS, OUT_BYTES, OUT_PKTS, TCP_FLAGS, CLIENT_TCP_FLAGS, SERVER_TCP_FLAGS, FLOW_DURATION_MILLISECONDS, DURATION_IN, DURATION_OUT, MIN_TTL, MAX_TTL, LONGEST_FLOW_PKT, SHORTEST_FLOW_PKT, MIN_IP_PKT_LEN, MAX_IP_PKT_LEN, SRC_TO_DST_SECOND_BYTES, DST_TO_SRC_SECOND_BYTES, RETRANSMITTED_IN_BYTES, RETRANSMITTED_IN_PKTS, RETRANSMITTED_OUT_BYTES, RETRANSMITTED_OUT_PKTS, SRC_TO_DST_AVG_THROUGHPUT, DST_TO_SRC_AVG_THROUGHPUT, NUM_PKTS_UP_TO_128_BYTES, NUM_PKTS_128_TO_256_BYTES, NUM_PKTS_256_TO_512_BYTES, NUM_PKTS_512_TO_1024_BYTES, NUM_PKTS_1024_TO_1514_BYTES, TCP_WIN_MAX_IN, TCP_WIN_MAX_OUT, ICMP_TYPE, ICMP_IPV4_TYPE, DNS_QUERY_ID, DNS_QUERY_TYPE, DNS_TTL_ANSWER, FTP_COMMAND_RET_CODE, FLOW_START, Label, Attack, Scenario, family, edr_seen, edr_anc_out, edr_tree_hosts, edr_par_spawn, edr_self_conns, edr_age, edr_in_seen, edr_in_spawn, edr_in_fanin, edr_rem_anc FROM idslab_ml.flows WHERE capture = 'ent/entA/erspan' ORDER BY row_id FORMAT TSVWithNames",
+      "rows": 27665,
+      "sha256_canonical_csv": "a08151b4b572926b8d64dfe95cbbf20dea2c54c1650db942376dd75742687299",
+      "family_counts": {
+        "benign": 14296,
+        "l2_attack": 11954,
+        "recon_scan": 1114,
+        "exfiltration": 208,
+        "c2_tasking_beacon": 42,
+        "brute_force": 33,
+        "lateral_movement": 13,
+        "exploitation": 5
+      }
+    },
+    "ent/entB/span": {
+      "query": "SELECT row_id, IPV4_SRC_ADDR, L4_SRC_PORT, IPV4_DST_ADDR, L4_DST_PORT, PROTOCOL, L7_PROTO, IN_BYTES, IN_PKTS, OUT_BYTES, OUT_PKTS, TCP_FLAGS, CLIENT_TCP_FLAGS, SERVER_TCP_FLAGS, FLOW_DURATION_MILLISECONDS, DURATION_IN, DURATION_OUT, MIN_TTL, MAX_TTL, LONGEST_FLOW_PKT, SHORTEST_FLOW_PKT, MIN_IP_PKT_LEN, MAX_IP_PKT_LEN, SRC_TO_DST_SECOND_BYTES, DST_TO_SRC_SECOND_BYTES, RETRANSMITTED_IN_BYTES, RETRANSMITTED_IN_PKTS, RETRANSMITTED_OUT_BYTES, RETRANSMITTED_OUT_PKTS, SRC_TO_DST_AVG_THROUGHPUT, DST_TO_SRC_AVG_THROUGHPUT, NUM_PKTS_UP_TO_128_BYTES, NUM_PKTS_128_TO_256_BYTES, NUM_PKTS_256_TO_512_BYTES, NUM_PKTS_512_TO_1024_BYTES, NUM_PKTS_1024_TO_1514_BYTES, TCP_WIN_MAX_IN, TCP_WIN_MAX_OUT, ICMP_TYPE, ICMP_IPV4_TYPE, DNS_QUERY_ID, DNS_QUERY_TYPE, DNS_TTL_ANSWER, FTP_COMMAND_RET_CODE, FLOW_START, Label, Attack, Scenario, family, edr_seen, edr_anc_out, edr_tree_hosts, edr_par_spawn, edr_self_conns, edr_age, edr_in_seen, edr_in_spawn, edr_in_fanin, edr_rem_anc FROM idslab_ml.flows WHERE capture = 'ent/entB/span' ORDER BY row_id FORMAT TSVWithNames",
+      "rows": 27278,
+      "sha256_canonical_csv": "70383c7768a87ae1ae4c50a937182cf3bd6153cc5c388abb410d90efd52fe8c6",
+      "family_counts": {
+        "benign": 13691,
+        "l2_attack": 12092,
+        "recon_scan": 1114,
+        "exfiltration": 209,
+        "exploitation": 82,
+        "c2_tasking_beacon": 44,
+        "brute_force": 33,
+        "lateral_movement": 13
+      }
+    },
+    "ent/entB/erspan": {
+      "query": "SELECT row_id, IPV4_SRC_ADDR, L4_SRC_PORT, IPV4_DST_ADDR, L4_DST_PORT, PROTOCOL, L7_PROTO, IN_BYTES, IN_PKTS, OUT_BYTES, OUT_PKTS, TCP_FLAGS, CLIENT_TCP_FLAGS, SERVER_TCP_FLAGS, FLOW_DURATION_MILLISECONDS, DURATION_IN, DURATION_OUT, MIN_TTL, MAX_TTL, LONGEST_FLOW_PKT, SHORTEST_FLOW_PKT, MIN_IP_PKT_LEN, MAX_IP_PKT_LEN, SRC_TO_DST_SECOND_BYTES, DST_TO_SRC_SECOND_BYTES, RETRANSMITTED_IN_BYTES, RETRANSMITTED_IN_PKTS, RETRANSMITTED_OUT_BYTES, RETRANSMITTED_OUT_PKTS, SRC_TO_DST_AVG_THROUGHPUT, DST_TO_SRC_AVG_THROUGHPUT, NUM_PKTS_UP_TO_128_BYTES, NUM_PKTS_128_TO_256_BYTES, NUM_PKTS_256_TO_512_BYTES, NUM_PKTS_512_TO_1024_BYTES, NUM_PKTS_1024_TO_1514_BYTES, TCP_WIN_MAX_IN, TCP_WIN_MAX_OUT, ICMP_TYPE, ICMP_IPV4_TYPE, DNS_QUERY_ID, DNS_QUERY_TYPE, DNS_TTL_ANSWER, FTP_COMMAND_RET_CODE, FLOW_START, Label, Attack, Scenario, family, edr_seen, edr_anc_out, edr_tree_hosts, edr_par_spawn, edr_self_conns, edr_age, edr_in_seen, edr_in_spawn, edr_in_fanin, edr_rem_anc FROM idslab_ml.flows WHERE capture = 'ent/entB/erspan' ORDER BY row_id FORMAT TSVWithNames",
+      "rows": 27276,
+      "sha256_canonical_csv": "b9c8ee454b973af9447b81dd78154d0826857fb2305ab8f83fe614d01fc7870f",
+      "family_counts": {
+        "benign": 13691,
+        "l2_attack": 12090,
+        "recon_scan": 1114,
+        "exfiltration": 209,
+        "exploitation": 82,
+        "c2_tasking_beacon": 44,
+        "brute_force": 33,
+        "lateral_movement": 13
+      }
+    },
+    "ent/entC/span": {
+      "query": "SELECT row_id, IPV4_SRC_ADDR, L4_SRC_PORT, IPV4_DST_ADDR, L4_DST_PORT, PROTOCOL, L7_PROTO, IN_BYTES, IN_PKTS, OUT_BYTES, OUT_PKTS, TCP_FLAGS, CLIENT_TCP_FLAGS, SERVER_TCP_FLAGS, FLOW_DURATION_MILLISECONDS, DURATION_IN, DURATION_OUT, MIN_TTL, MAX_TTL, LONGEST_FLOW_PKT, SHORTEST_FLOW_PKT, MIN_IP_PKT_LEN, MAX_IP_PKT_LEN, SRC_TO_DST_SECOND_BYTES, DST_TO_SRC_SECOND_BYTES, RETRANSMITTED_IN_BYTES, RETRANSMITTED_IN_PKTS, RETRANSMITTED_OUT_BYTES, RETRANSMITTED_OUT_PKTS, SRC_TO_DST_AVG_THROUGHPUT, DST_TO_SRC_AVG_THROUGHPUT, NUM_PKTS_UP_TO_128_BYTES, NUM_PKTS_128_TO_256_BYTES, NUM_PKTS_256_TO_512_BYTES, NUM_PKTS_512_TO_1024_BYTES, NUM_PKTS_1024_TO_1514_BYTES, TCP_WIN_MAX_IN, TCP_WIN_MAX_OUT, ICMP_TYPE, ICMP_IPV4_TYPE, DNS_QUERY_ID, DNS_QUERY_TYPE, DNS_TTL_ANSWER, FTP_COMMAND_RET_CODE, FLOW_START, Label, Attack, Scenario, family, edr_seen, edr_anc_out, edr_tree_hosts, edr_par_spawn, edr_self_conns, edr_age, edr_in_seen, edr_in_spawn, edr_in_fanin, edr_rem_anc FROM idslab_ml.flows WHERE capture = 'ent/entC/span' ORDER BY row_id FORMAT TSVWithNames",
+      "rows": 26877,
+      "sha256_canonical_csv": "90d66269dc8f2fc90eb73239f8caa5ca3e8a03192b06c37e3a4d4b09e58e3ae2",
+      "family_counts": {
+        "benign": 13893,
+        "l2_attack": 11497,
+        "recon_scan": 1113,
+        "exfiltration": 208,
+        "exploitation": 82,
+        "c2_tasking_beacon": 38,
+        "brute_force": 33,
+        "lateral_movement": 13
+      }
+    },
+    "ent/entC/erspan": {
+      "query": "SELECT row_id, IPV4_SRC_ADDR, L4_SRC_PORT, IPV4_DST_ADDR, L4_DST_PORT, PROTOCOL, L7_PROTO, IN_BYTES, IN_PKTS, OUT_BYTES, OUT_PKTS, TCP_FLAGS, CLIENT_TCP_FLAGS, SERVER_TCP_FLAGS, FLOW_DURATION_MILLISECONDS, DURATION_IN, DURATION_OUT, MIN_TTL, MAX_TTL, LONGEST_FLOW_PKT, SHORTEST_FLOW_PKT, MIN_IP_PKT_LEN, MAX_IP_PKT_LEN, SRC_TO_DST_SECOND_BYTES, DST_TO_SRC_SECOND_BYTES, RETRANSMITTED_IN_BYTES, RETRANSMITTED_IN_PKTS, RETRANSMITTED_OUT_BYTES, RETRANSMITTED_OUT_PKTS, SRC_TO_DST_AVG_THROUGHPUT, DST_TO_SRC_AVG_THROUGHPUT, NUM_PKTS_UP_TO_128_BYTES, NUM_PKTS_128_TO_256_BYTES, NUM_PKTS_256_TO_512_BYTES, NUM_PKTS_512_TO_1024_BYTES, NUM_PKTS_1024_TO_1514_BYTES, TCP_WIN_MAX_IN, TCP_WIN_MAX_OUT, ICMP_TYPE, ICMP_IPV4_TYPE, DNS_QUERY_ID, DNS_QUERY_TYPE, DNS_TTL_ANSWER, FTP_COMMAND_RET_CODE, FLOW_START, Label, Attack, Scenario, family, edr_seen, edr_anc_out, edr_tree_hosts, edr_par_spawn, edr_self_conns, edr_age, edr_in_seen, edr_in_spawn, edr_in_fanin, edr_rem_anc FROM idslab_ml.flows WHERE capture = 'ent/entC/erspan' ORDER BY row_id FORMAT TSVWithNames",
+      "rows": 26877,
+      "sha256_canonical_csv": "8573890dc40165d7c2252c44e47b3046743e8aa27665253155927b05bd86fc3f",
+      "family_counts": {
+        "benign": 13893,
+        "l2_attack": 11497,
+        "recon_scan": 1113,
+        "exfiltration": 208,
+        "exploitation": 82,
+        "c2_tasking_beacon": 38,
+        "brute_force": 33,
+        "lateral_movement": 13
+      }
+    },
+    "ent/entD/span": {
+      "query": "SELECT row_id, IPV4_SRC_ADDR, L4_SRC_PORT, IPV4_DST_ADDR, L4_DST_PORT, PROTOCOL, L7_PROTO, IN_BYTES, IN_PKTS, OUT_BYTES, OUT_PKTS, TCP_FLAGS, CLIENT_TCP_FLAGS, SERVER_TCP_FLAGS, FLOW_DURATION_MILLISECONDS, DURATION_IN, DURATION_OUT, MIN_TTL, MAX_TTL, LONGEST_FLOW_PKT, SHORTEST_FLOW_PKT, MIN_IP_PKT_LEN, MAX_IP_PKT_LEN, SRC_TO_DST_SECOND_BYTES, DST_TO_SRC_SECOND_BYTES, RETRANSMITTED_IN_BYTES, RETRANSMITTED_IN_PKTS, RETRANSMITTED_OUT_BYTES, RETRANSMITTED_OUT_PKTS, SRC_TO_DST_AVG_THROUGHPUT, DST_TO_SRC_AVG_THROUGHPUT, NUM_PKTS_UP_TO_128_BYTES, NUM_PKTS_128_TO_256_BYTES, NUM_PKTS_256_TO_512_BYTES, NUM_PKTS_512_TO_1024_BYTES, NUM_PKTS_1024_TO_1514_BYTES, TCP_WIN_MAX_IN, TCP_WIN_MAX_OUT, ICMP_TYPE, ICMP_IPV4_TYPE, DNS_QUERY_ID, DNS_QUERY_TYPE, DNS_TTL_ANSWER, FTP_COMMAND_RET_CODE, FLOW_START, Label, Attack, Scenario, family, edr_seen, edr_anc_out, edr_tree_hosts, edr_par_spawn, edr_self_conns, edr_age, edr_in_seen, edr_in_spawn, edr_in_fanin, edr_rem_anc FROM idslab_ml.flows WHERE capture = 'ent/entD/span' ORDER BY row_id FORMAT TSVWithNames",
+      "rows": 34806,
+      "sha256_canonical_csv": "8839ec84a7115d8faa6a15000e13fc6083a00c697ec7e62a439d91aeacd68272",
+      "family_counts": {
+        "l2_attack": 18735,
+        "benign": 14577,
+        "recon_scan": 1113,
+        "exfiltration": 208,
+        "exploitation": 82,
+        "c2_tasking_beacon": 44,
+        "brute_force": 33,
+        "lateral_movement": 14
+      }
+    },
+    "ent/entD/erspan": {
+      "query": "SELECT row_id, IPV4_SRC_ADDR, L4_SRC_PORT, IPV4_DST_ADDR, L4_DST_PORT, PROTOCOL, L7_PROTO, IN_BYTES, IN_PKTS, OUT_BYTES, OUT_PKTS, TCP_FLAGS, CLIENT_TCP_FLAGS, SERVER_TCP_FLAGS, FLOW_DURATION_MILLISECONDS, DURATION_IN, DURATION_OUT, MIN_TTL, MAX_TTL, LONGEST_FLOW_PKT, SHORTEST_FLOW_PKT, MIN_IP_PKT_LEN, MAX_IP_PKT_LEN, SRC_TO_DST_SECOND_BYTES, DST_TO_SRC_SECOND_BYTES, RETRANSMITTED_IN_BYTES, RETRANSMITTED_IN_PKTS, RETRANSMITTED_OUT_BYTES, RETRANSMITTED_OUT_PKTS, SRC_TO_DST_AVG_THROUGHPUT, DST_TO_SRC_AVG_THROUGHPUT, NUM_PKTS_UP_TO_128_BYTES, NUM_PKTS_128_TO_256_BYTES, NUM_PKTS_256_TO_512_BYTES, NUM_PKTS_512_TO_1024_BYTES, NUM_PKTS_1024_TO_1514_BYTES, TCP_WIN_MAX_IN, TCP_WIN_MAX_OUT, ICMP_TYPE, ICMP_IPV4_TYPE, DNS_QUERY_ID, DNS_QUERY_TYPE, DNS_TTL_ANSWER, FTP_COMMAND_RET_CODE, FLOW_START, Label, Attack, Scenario, family, edr_seen, edr_anc_out, edr_tree_hosts, edr_par_spawn, edr_self_conns, edr_age, edr_in_seen, edr_in_spawn, edr_in_fanin, edr_rem_anc FROM idslab_ml.flows WHERE capture = 'ent/entD/erspan' ORDER BY row_id FORMAT TSVWithNames",
+      "rows": 34747,
+      "sha256_canonical_csv": "68a1941a8d3617c33f87829830595295ffb7440c2c285c90d8c5225cbdc42469",
+      "family_counts": {
+        "l2_attack": 18676,
+        "benign": 14577,
+        "recon_scan": 1113,
+        "exfiltration": 208,
+        "exploitation": 82,
+        "c2_tasking_beacon": 44,
+        "brute_force": 33,
+        "lateral_movement": 14
+      }
+    },
+    "ent/entE_art_audit/span": {
+      "query": "SELECT row_id, IPV4_SRC_ADDR, L4_SRC_PORT, IPV4_DST_ADDR, L4_DST_PORT, PROTOCOL, L7_PROTO, IN_BYTES, IN_PKTS, OUT_BYTES, OUT_PKTS, TCP_FLAGS, CLIENT_TCP_FLAGS, SERVER_TCP_FLAGS, FLOW_DURATION_MILLISECONDS, DURATION_IN, DURATION_OUT, MIN_TTL, MAX_TTL, LONGEST_FLOW_PKT, SHORTEST_FLOW_PKT, MIN_IP_PKT_LEN, MAX_IP_PKT_LEN, SRC_TO_DST_SECOND_BYTES, DST_TO_SRC_SECOND_BYTES, RETRANSMITTED_IN_BYTES, RETRANSMITTED_IN_PKTS, RETRANSMITTED_OUT_BYTES, RETRANSMITTED_OUT_PKTS, SRC_TO_DST_AVG_THROUGHPUT, DST_TO_SRC_AVG_THROUGHPUT, NUM_PKTS_UP_TO_128_BYTES, NUM_PKTS_128_TO_256_BYTES, NUM_PKTS_256_TO_512_BYTES, NUM_PKTS_512_TO_1024_BYTES, NUM_PKTS_1024_TO_1514_BYTES, TCP_WIN_MAX_IN, TCP_WIN_MAX_OUT, ICMP_TYPE, ICMP_IPV4_TYPE, DNS_QUERY_ID, DNS_QUERY_TYPE, DNS_TTL_ANSWER, FTP_COMMAND_RET_CODE, FLOW_START, Label, Attack, Scenario, family, edr_seen, edr_anc_out, edr_tree_hosts, edr_par_spawn, edr_self_conns, edr_age, edr_in_seen, edr_in_spawn, edr_in_fanin, edr_rem_anc FROM idslab_ml.flows WHERE capture = 'ent/entE_art_audit/span' ORDER BY row_id FORMAT TSVWithNames",
+      "rows": 512,
+      "sha256_canonical_csv": "a57716272d5269a5ec86d4f38813f1dcc79bdec3767691de3240cc68ed151d75",
+      "family_counts": {
+        "benign": 512
+      }
+    },
+    "ent/entE_art_audit/erspan": {
+      "query": "SELECT row_id, IPV4_SRC_ADDR, L4_SRC_PORT, IPV4_DST_ADDR, L4_DST_PORT, PROTOCOL, L7_PROTO, IN_BYTES, IN_PKTS, OUT_BYTES, OUT_PKTS, TCP_FLAGS, CLIENT_TCP_FLAGS, SERVER_TCP_FLAGS, FLOW_DURATION_MILLISECONDS, DURATION_IN, DURATION_OUT, MIN_TTL, MAX_TTL, LONGEST_FLOW_PKT, SHORTEST_FLOW_PKT, MIN_IP_PKT_LEN, MAX_IP_PKT_LEN, SRC_TO_DST_SECOND_BYTES, DST_TO_SRC_SECOND_BYTES, RETRANSMITTED_IN_BYTES, RETRANSMITTED_IN_PKTS, RETRANSMITTED_OUT_BYTES, RETRANSMITTED_OUT_PKTS, SRC_TO_DST_AVG_THROUGHPUT, DST_TO_SRC_AVG_THROUGHPUT, NUM_PKTS_UP_TO_128_BYTES, NUM_PKTS_128_TO_256_BYTES, NUM_PKTS_256_TO_512_BYTES, NUM_PKTS_512_TO_1024_BYTES, NUM_PKTS_1024_TO_1514_BYTES, TCP_WIN_MAX_IN, TCP_WIN_MAX_OUT, ICMP_TYPE, ICMP_IPV4_TYPE, DNS_QUERY_ID, DNS_QUERY_TYPE, DNS_TTL_ANSWER, FTP_COMMAND_RET_CODE, FLOW_START, Label, Attack, Scenario, family, edr_seen, edr_anc_out, edr_tree_hosts, edr_par_spawn, edr_self_conns, edr_age, edr_in_seen, edr_in_spawn, edr_in_fanin, edr_rem_anc FROM idslab_ml.flows WHERE capture = 'ent/entE_art_audit/erspan' ORDER BY row_id FORMAT TSVWithNames",
+      "rows": 510,
+      "sha256_canonical_csv": "d57d68056c72891d52f1aff97d0faf839893207e537b8441cdae8ca732cd4c2f",
+      "family_counts": {
+        "benign": 510
+      }
+    },
+    "ent/entE_breach1/span": {
+      "query": "SELECT row_id, IPV4_SRC_ADDR, L4_SRC_PORT, IPV4_DST_ADDR, L4_DST_PORT, PROTOCOL, L7_PROTO, IN_BYTES, IN_PKTS, OUT_BYTES, OUT_PKTS, TCP_FLAGS, CLIENT_TCP_FLAGS, SERVER_TCP_FLAGS, FLOW_DURATION_MILLISECONDS, DURATION_IN, DURATION_OUT, MIN_TTL, MAX_TTL, LONGEST_FLOW_PKT, SHORTEST_FLOW_PKT, MIN_IP_PKT_LEN, MAX_IP_PKT_LEN, SRC_TO_DST_SECOND_BYTES, DST_TO_SRC_SECOND_BYTES, RETRANSMITTED_IN_BYTES, RETRANSMITTED_IN_PKTS, RETRANSMITTED_OUT_BYTES, RETRANSMITTED_OUT_PKTS, SRC_TO_DST_AVG_THROUGHPUT, DST_TO_SRC_AVG_THROUGHPUT, NUM_PKTS_UP_TO_128_BYTES, NUM_PKTS_128_TO_256_BYTES, NUM_PKTS_256_TO_512_BYTES, NUM_PKTS_512_TO_1024_BYTES, NUM_PKTS_1024_TO_1514_BYTES, TCP_WIN_MAX_IN, TCP_WIN_MAX_OUT, ICMP_TYPE, ICMP_IPV4_TYPE, DNS_QUERY_ID, DNS_QUERY_TYPE, DNS_TTL_ANSWER, FTP_COMMAND_RET_CODE, FLOW_START, Label, Attack, Scenario, family, edr_seen, edr_anc_out, edr_tree_hosts, edr_par_spawn, edr_self_conns, edr_age, edr_in_seen, edr_in_spawn, edr_in_fanin, edr_rem_anc FROM idslab_ml.flows WHERE capture = 'ent/entE_breach1/span' ORDER BY row_id FORMAT TSVWithNames",
+      "rows": 1788,
+      "sha256_canonical_csv": "670b583e1966fbe46043c070cbed3dc4d01e56edbb14bc456c543c88f7dd9039",
+      "family_counts": {
+        "benign": 1706,
+        "recon_scan": 41,
+        "c2_tasking_beacon": 15,
+        "exfiltration": 15,
+        "lateral_movement": 11
+      }
+    },
+    "ent/entE_breach1/erspan": {
+      "query": "SELECT row_id, IPV4_SRC_ADDR, L4_SRC_PORT, IPV4_DST_ADDR, L4_DST_PORT, PROTOCOL, L7_PROTO, IN_BYTES, IN_PKTS, OUT_BYTES, OUT_PKTS, TCP_FLAGS, CLIENT_TCP_FLAGS, SERVER_TCP_FLAGS, FLOW_DURATION_MILLISECONDS, DURATION_IN, DURATION_OUT, MIN_TTL, MAX_TTL, LONGEST_FLOW_PKT, SHORTEST_FLOW_PKT, MIN_IP_PKT_LEN, MAX_IP_PKT_LEN, SRC_TO_DST_SECOND_BYTES, DST_TO_SRC_SECOND_BYTES, RETRANSMITTED_IN_BYTES, RETRANSMITTED_IN_PKTS, RETRANSMITTED_OUT_BYTES, RETRANSMITTED_OUT_PKTS, SRC_TO_DST_AVG_THROUGHPUT, DST_TO_SRC_AVG_THROUGHPUT, NUM_PKTS_UP_TO_128_BYTES, NUM_PKTS_128_TO_256_BYTES, NUM_PKTS_256_TO_512_BYTES, NUM_PKTS_512_TO_1024_BYTES, NUM_PKTS_1024_TO_1514_BYTES, TCP_WIN_MAX_IN, TCP_WIN_MAX_OUT, ICMP_TYPE, ICMP_IPV4_TYPE, DNS_QUERY_ID, DNS_QUERY_TYPE, DNS_TTL_ANSWER, FTP_COMMAND_RET_CODE, FLOW_START, Label, Attack, Scenario, family, edr_seen, edr_anc_out, edr_tree_hosts, edr_par_spawn, edr_self_conns, edr_age, edr_in_seen, edr_in_spawn, edr_in_fanin, edr_rem_anc FROM idslab_ml.flows WHERE capture = 'ent/entE_breach1/erspan' ORDER BY row_id FORMAT TSVWithNames",
+      "rows": 1787,
+      "sha256_canonical_csv": "c42f322f09a174016d61ccfc2c00bbdaa4878337f361b97587847a112750ee6a",
+      "family_counts": {
+        "benign": 1705,
+        "recon_scan": 41,
+        "c2_tasking_beacon": 15,
+        "exfiltration": 15,
+        "lateral_movement": 11
+      }
+    },
+    "ent/entE_breach2/span": {
+      "query": "SELECT row_id, IPV4_SRC_ADDR, L4_SRC_PORT, IPV4_DST_ADDR, L4_DST_PORT, PROTOCOL, L7_PROTO, IN_BYTES, IN_PKTS, OUT_BYTES, OUT_PKTS, TCP_FLAGS, CLIENT_TCP_FLAGS, SERVER_TCP_FLAGS, FLOW_DURATION_MILLISECONDS, DURATION_IN, DURATION_OUT, MIN_TTL, MAX_TTL, LONGEST_FLOW_PKT, SHORTEST_FLOW_PKT, MIN_IP_PKT_LEN, MAX_IP_PKT_LEN, SRC_TO_DST_SECOND_BYTES, DST_TO_SRC_SECOND_BYTES, RETRANSMITTED_IN_BYTES, RETRANSMITTED_IN_PKTS, RETRANSMITTED_OUT_BYTES, RETRANSMITTED_OUT_PKTS, SRC_TO_DST_AVG_THROUGHPUT, DST_TO_SRC_AVG_THROUGHPUT, NUM_PKTS_UP_TO_128_BYTES, NUM_PKTS_128_TO_256_BYTES, NUM_PKTS_256_TO_512_BYTES, NUM_PKTS_512_TO_1024_BYTES, NUM_PKTS_1024_TO_1514_BYTES, TCP_WIN_MAX_IN, TCP_WIN_MAX_OUT, ICMP_TYPE, ICMP_IPV4_TYPE, DNS_QUERY_ID, DNS_QUERY_TYPE, DNS_TTL_ANSWER, FTP_COMMAND_RET_CODE, FLOW_START, Label, Attack, Scenario, family, edr_seen, edr_anc_out, edr_tree_hosts, edr_par_spawn, edr_self_conns, edr_age, edr_in_seen, edr_in_spawn, edr_in_fanin, edr_rem_anc FROM idslab_ml.flows WHERE capture = 'ent/entE_breach2/span' ORDER BY row_id FORMAT TSVWithNames",
+      "rows": 1921,
+      "sha256_canonical_csv": "f047c75b4d6698411c84417ae26812b97f0e993a9655750aae720b0b51c19500",
+      "family_counts": {
+        "benign": 1833,
+        "recon_scan": 41,
+        "c2_tasking_beacon": 21,
+        "exfiltration": 15,
+        "lateral_movement": 11
+      }
+    },
+    "ent/entE_breach2/erspan": {
+      "query": "SELECT row_id, IPV4_SRC_ADDR, L4_SRC_PORT, IPV4_DST_ADDR, L4_DST_PORT, PROTOCOL, L7_PROTO, IN_BYTES, IN_PKTS, OUT_BYTES, OUT_PKTS, TCP_FLAGS, CLIENT_TCP_FLAGS, SERVER_TCP_FLAGS, FLOW_DURATION_MILLISECONDS, DURATION_IN, DURATION_OUT, MIN_TTL, MAX_TTL, LONGEST_FLOW_PKT, SHORTEST_FLOW_PKT, MIN_IP_PKT_LEN, MAX_IP_PKT_LEN, SRC_TO_DST_SECOND_BYTES, DST_TO_SRC_SECOND_BYTES, RETRANSMITTED_IN_BYTES, RETRANSMITTED_IN_PKTS, RETRANSMITTED_OUT_BYTES, RETRANSMITTED_OUT_PKTS, SRC_TO_DST_AVG_THROUGHPUT, DST_TO_SRC_AVG_THROUGHPUT, NUM_PKTS_UP_TO_128_BYTES, NUM_PKTS_128_TO_256_BYTES, NUM_PKTS_256_TO_512_BYTES, NUM_PKTS_512_TO_1024_BYTES, NUM_PKTS_1024_TO_1514_BYTES, TCP_WIN_MAX_IN, TCP_WIN_MAX_OUT, ICMP_TYPE, ICMP_IPV4_TYPE, DNS_QUERY_ID, DNS_QUERY_TYPE, DNS_TTL_ANSWER, FTP_COMMAND_RET_CODE, FLOW_START, Label, Attack, Scenario, family, edr_seen, edr_anc_out, edr_tree_hosts, edr_par_spawn, edr_self_conns, edr_age, edr_in_seen, edr_in_spawn, edr_in_fanin, edr_rem_anc FROM idslab_ml.flows WHERE capture = 'ent/entE_breach2/erspan' ORDER BY row_id FORMAT TSVWithNames",
+      "rows": 1921,
+      "sha256_canonical_csv": "287838b22841d8cff7453e7985c77de3aa33fbf78a9490243149af98e419e655",
+      "family_counts": {
+        "benign": 1833,
+        "recon_scan": 41,
+        "c2_tasking_beacon": 21,
+        "exfiltration": 15,
+        "lateral_movement": 11
+      }
+    },
+    "ent/entE_caldera_audit/span": {
+      "query": "SELECT row_id, IPV4_SRC_ADDR, L4_SRC_PORT, IPV4_DST_ADDR, L4_DST_PORT, PROTOCOL, L7_PROTO, IN_BYTES, IN_PKTS, OUT_BYTES, OUT_PKTS, TCP_FLAGS, CLIENT_TCP_FLAGS, SERVER_TCP_FLAGS, FLOW_DURATION_MILLISECONDS, DURATION_IN, DURATION_OUT, MIN_TTL, MAX_TTL, LONGEST_FLOW_PKT, SHORTEST_FLOW_PKT, MIN_IP_PKT_LEN, MAX_IP_PKT_LEN, SRC_TO_DST_SECOND_BYTES, DST_TO_SRC_SECOND_BYTES, RETRANSMITTED_IN_BYTES, RETRANSMITTED_IN_PKTS, RETRANSMITTED_OUT_BYTES, RETRANSMITTED_OUT_PKTS, SRC_TO_DST_AVG_THROUGHPUT, DST_TO_SRC_AVG_THROUGHPUT, NUM_PKTS_UP_TO_128_BYTES, NUM_PKTS_128_TO_256_BYTES, NUM_PKTS_256_TO_512_BYTES, NUM_PKTS_512_TO_1024_BYTES, NUM_PKTS_1024_TO_1514_BYTES, TCP_WIN_MAX_IN, TCP_WIN_MAX_OUT, ICMP_TYPE, ICMP_IPV4_TYPE, DNS_QUERY_ID, DNS_QUERY_TYPE, DNS_TTL_ANSWER, FTP_COMMAND_RET_CODE, FLOW_START, Label, Attack, Scenario, family, edr_seen, edr_anc_out, edr_tree_hosts, edr_par_spawn, edr_self_conns, edr_age, edr_in_seen, edr_in_spawn, edr_in_fanin, edr_rem_anc FROM idslab_ml.flows WHERE capture = 'ent/entE_caldera_audit/span' ORDER BY row_id FORMAT TSVWithNames",
+      "rows": 1549,
+      "sha256_canonical_csv": "3f77c8c5fdccee52f0bdbe945e7ce3e2eee6e03b8d30fd80603653b73243f0f0",
+      "family_counts": {
+        "benign": 1463,
+        "recon_scan": 41,
+        "c2_tasking_beacon": 19,
+        "exfiltration": 15,
+        "lateral_movement": 11
+      }
+    },
+    "ent/entE_caldera_audit/erspan": {
+      "query": "SELECT row_id, IPV4_SRC_ADDR, L4_SRC_PORT, IPV4_DST_ADDR, L4_DST_PORT, PROTOCOL, L7_PROTO, IN_BYTES, IN_PKTS, OUT_BYTES, OUT_PKTS, TCP_FLAGS, CLIENT_TCP_FLAGS, SERVER_TCP_FLAGS, FLOW_DURATION_MILLISECONDS, DURATION_IN, DURATION_OUT, MIN_TTL, MAX_TTL, LONGEST_FLOW_PKT, SHORTEST_FLOW_PKT, MIN_IP_PKT_LEN, MAX_IP_PKT_LEN, SRC_TO_DST_SECOND_BYTES, DST_TO_SRC_SECOND_BYTES, RETRANSMITTED_IN_BYTES, RETRANSMITTED_IN_PKTS, RETRANSMITTED_OUT_BYTES, RETRANSMITTED_OUT_PKTS, SRC_TO_DST_AVG_THROUGHPUT, DST_TO_SRC_AVG_THROUGHPUT, NUM_PKTS_UP_TO_128_BYTES, NUM_PKTS_128_TO_256_BYTES, NUM_PKTS_256_TO_512_BYTES, NUM_PKTS_512_TO_1024_BYTES, NUM_PKTS_1024_TO_1514_BYTES, TCP_WIN_MAX_IN, TCP_WIN_MAX_OUT, ICMP_TYPE, ICMP_IPV4_TYPE, DNS_QUERY_ID, DNS_QUERY_TYPE, DNS_TTL_ANSWER, FTP_COMMAND_RET_CODE, FLOW_START, Label, Attack, Scenario, family, edr_seen, edr_anc_out, edr_tree_hosts, edr_par_spawn, edr_self_conns, edr_age, edr_in_seen, edr_in_spawn, edr_in_fanin, edr_rem_anc FROM idslab_ml.flows WHERE capture = 'ent/entE_caldera_audit/erspan' ORDER BY row_id FORMAT TSVWithNames",
+      "rows": 1549,
+      "sha256_canonical_csv": "9300d42cfd4b61b0f2b979094dcbd93e97989a1a52cce5cd0cdeea2fc7c0ccb1",
+      "family_counts": {
+        "benign": 1463,
+        "recon_scan": 41,
+        "c2_tasking_beacon": 19,
+        "exfiltration": 15,
+        "lateral_movement": 11
+      }
+    },
+    "ent/entE_dyn_atk1_ws23/span": {
+      "query": "SELECT row_id, IPV4_SRC_ADDR, L4_SRC_PORT, IPV4_DST_ADDR, L4_DST_PORT, PROTOCOL, L7_PROTO, IN_BYTES, IN_PKTS, OUT_BYTES, OUT_PKTS, TCP_FLAGS, CLIENT_TCP_FLAGS, SERVER_TCP_FLAGS, FLOW_DURATION_MILLISECONDS, DURATION_IN, DURATION_OUT, MIN_TTL, MAX_TTL, LONGEST_FLOW_PKT, SHORTEST_FLOW_PKT, MIN_IP_PKT_LEN, MAX_IP_PKT_LEN, SRC_TO_DST_SECOND_BYTES, DST_TO_SRC_SECOND_BYTES, RETRANSMITTED_IN_BYTES, RETRANSMITTED_IN_PKTS, RETRANSMITTED_OUT_BYTES, RETRANSMITTED_OUT_PKTS, SRC_TO_DST_AVG_THROUGHPUT, DST_TO_SRC_AVG_THROUGHPUT, NUM_PKTS_UP_TO_128_BYTES, NUM_PKTS_128_TO_256_BYTES, NUM_PKTS_256_TO_512_BYTES, NUM_PKTS_512_TO_1024_BYTES, NUM_PKTS_1024_TO_1514_BYTES, TCP_WIN_MAX_IN, TCP_WIN_MAX_OUT, ICMP_TYPE, ICMP_IPV4_TYPE, DNS_QUERY_ID, DNS_QUERY_TYPE, DNS_TTL_ANSWER, FTP_COMMAND_RET_CODE, FLOW_START, Label, Attack, Scenario, family, edr_seen, edr_anc_out, edr_tree_hosts, edr_par_spawn, edr_self_conns, edr_age, edr_in_seen, edr_in_spawn, edr_in_fanin, edr_rem_anc FROM idslab_ml.flows WHERE capture = 'ent/entE_dyn_atk1_ws23/span' ORDER BY row_id FORMAT TSVWithNames",
+      "rows": 1384,
+      "sha256_canonical_csv": "a89ea64c252c3de3d1a7b31d380b1c55662234effd8e29352aeb4f4ac742d9eb",
+      "family_counts": {
+        "benign": 1305,
+        "recon_scan": 41,
+        "exfiltration": 15,
+        "c2_tasking_beacon": 12,
+        "lateral_movement": 11
+      }
+    },
+    "ent/entE_dyn_atk1_ws23/erspan": {
+      "query": "SELECT row_id, IPV4_SRC_ADDR, L4_SRC_PORT, IPV4_DST_ADDR, L4_DST_PORT, PROTOCOL, L7_PROTO, IN_BYTES, IN_PKTS, OUT_BYTES, OUT_PKTS, TCP_FLAGS, CLIENT_TCP_FLAGS, SERVER_TCP_FLAGS, FLOW_DURATION_MILLISECONDS, DURATION_IN, DURATION_OUT, MIN_TTL, MAX_TTL, LONGEST_FLOW_PKT, SHORTEST_FLOW_PKT, MIN_IP_PKT_LEN, MAX_IP_PKT_LEN, SRC_TO_DST_SECOND_BYTES, DST_TO_SRC_SECOND_BYTES, RETRANSMITTED_IN_BYTES, RETRANSMITTED_IN_PKTS, RETRANSMITTED_OUT_BYTES, RETRANSMITTED_OUT_PKTS, SRC_TO_DST_AVG_THROUGHPUT, DST_TO_SRC_AVG_THROUGHPUT, NUM_PKTS_UP_TO_128_BYTES, NUM_PKTS_128_TO_256_BYTES, NUM_PKTS_256_TO_512_BYTES, NUM_PKTS_512_TO_1024_BYTES, NUM_PKTS_1024_TO_1514_BYTES, TCP_WIN_MAX_IN, TCP_WIN_MAX_OUT, ICMP_TYPE, ICMP_IPV4_TYPE, DNS_QUERY_ID, DNS_QUERY_TYPE, DNS_TTL_ANSWER, FTP_COMMAND_RET_CODE, FLOW_START, Label, Attack, Scenario, family, edr_seen, edr_anc_out, edr_tree_hosts, edr_par_spawn, edr_self_conns, edr_age, edr_in_seen, edr_in_spawn, edr_in_fanin, edr_rem_anc FROM idslab_ml.flows WHERE capture = 'ent/entE_dyn_atk1_ws23/erspan' ORDER BY row_id FORMAT TSVWithNames",
+      "rows": 1384,
+      "sha256_canonical_csv": "44d65534e3011491ae04e9b05377c697943e8d052fc8a87b0d777d59079f5265",
+      "family_counts": {
+        "benign": 1305,
+        "recon_scan": 41,
+        "exfiltration": 15,
+        "c2_tasking_beacon": 12,
+        "lateral_movement": 11
+      }
+    },
+    "ent/entE_full_caldera_atk2_ws26/span": {
+      "query": "SELECT row_id, IPV4_SRC_ADDR, L4_SRC_PORT, IPV4_DST_ADDR, L4_DST_PORT, PROTOCOL, L7_PROTO, IN_BYTES, IN_PKTS, OUT_BYTES, OUT_PKTS, TCP_FLAGS, CLIENT_TCP_FLAGS, SERVER_TCP_FLAGS, FLOW_DURATION_MILLISECONDS, DURATION_IN, DURATION_OUT, MIN_TTL, MAX_TTL, LONGEST_FLOW_PKT, SHORTEST_FLOW_PKT, MIN_IP_PKT_LEN, MAX_IP_PKT_LEN, SRC_TO_DST_SECOND_BYTES, DST_TO_SRC_SECOND_BYTES, RETRANSMITTED_IN_BYTES, RETRANSMITTED_IN_PKTS, RETRANSMITTED_OUT_BYTES, RETRANSMITTED_OUT_PKTS, SRC_TO_DST_AVG_THROUGHPUT, DST_TO_SRC_AVG_THROUGHPUT, NUM_PKTS_UP_TO_128_BYTES, NUM_PKTS_128_TO_256_BYTES, NUM_PKTS_256_TO_512_BYTES, NUM_PKTS_512_TO_1024_BYTES, NUM_PKTS_1024_TO_1514_BYTES, TCP_WIN_MAX_IN, TCP_WIN_MAX_OUT, ICMP_TYPE, ICMP_IPV4_TYPE, DNS_QUERY_ID, DNS_QUERY_TYPE, DNS_TTL_ANSWER, FTP_COMMAND_RET_CODE, FLOW_START, Label, Attack, Scenario, family, edr_seen, edr_anc_out, edr_tree_hosts, edr_par_spawn, edr_self_conns, edr_age, edr_in_seen, edr_in_spawn, edr_in_fanin, edr_rem_anc FROM idslab_ml.flows WHERE capture = 'ent/entE_full_caldera_atk2_ws26/span' ORDER BY row_id FORMAT TSVWithNames",
+      "rows": 1914,
+      "sha256_canonical_csv": "68e1c2a457b777ae467a6a2e40ca8d2e5986b6e0e8f8621b3acbf3aaf0ad4492",
+      "family_counts": {
+        "benign": 1832,
+        "recon_scan": 41,
+        "c2_tasking_beacon": 15,
+        "exfiltration": 15,
+        "lateral_movement": 11
+      }
+    },
+    "ent/entE_full_caldera_atk2_ws26/erspan": {
+      "query": "SELECT row_id, IPV4_SRC_ADDR, L4_SRC_PORT, IPV4_DST_ADDR, L4_DST_PORT, PROTOCOL, L7_PROTO, IN_BYTES, IN_PKTS, OUT_BYTES, OUT_PKTS, TCP_FLAGS, CLIENT_TCP_FLAGS, SERVER_TCP_FLAGS, FLOW_DURATION_MILLISECONDS, DURATION_IN, DURATION_OUT, MIN_TTL, MAX_TTL, LONGEST_FLOW_PKT, SHORTEST_FLOW_PKT, MIN_IP_PKT_LEN, MAX_IP_PKT_LEN, SRC_TO_DST_SECOND_BYTES, DST_TO_SRC_SECOND_BYTES, RETRANSMITTED_IN_BYTES, RETRANSMITTED_IN_PKTS, RETRANSMITTED_OUT_BYTES, RETRANSMITTED_OUT_PKTS, SRC_TO_DST_AVG_THROUGHPUT, DST_TO_SRC_AVG_THROUGHPUT, NUM_PKTS_UP_TO_128_BYTES, NUM_PKTS_128_TO_256_BYTES, NUM_PKTS_256_TO_512_BYTES, NUM_PKTS_512_TO_1024_BYTES, NUM_PKTS_1024_TO_1514_BYTES, TCP_WIN_MAX_IN, TCP_WIN_MAX_OUT, ICMP_TYPE, ICMP_IPV4_TYPE, DNS_QUERY_ID, DNS_QUERY_TYPE, DNS_TTL_ANSWER, FTP_COMMAND_RET_CODE, FLOW_START, Label, Attack, Scenario, family, edr_seen, edr_anc_out, edr_tree_hosts, edr_par_spawn, edr_self_conns, edr_age, edr_in_seen, edr_in_spawn, edr_in_fanin, edr_rem_anc FROM idslab_ml.flows WHERE capture = 'ent/entE_full_caldera_atk2_ws26/erspan' ORDER BY row_id FORMAT TSVWithNames",
+      "rows": 1914,
+      "sha256_canonical_csv": "09c58245e0a9c0be585f999dc6d685d5f5446d388eb5a202b607dac16d3b04dc",
+      "family_counts": {
+        "benign": 1832,
+        "recon_scan": 41,
+        "c2_tasking_beacon": 15,
+        "exfiltration": 15,
+        "lateral_movement": 11
+      }
+    },
+    "ent/pilot1/span": {
+      "query": "SELECT row_id, IPV4_SRC_ADDR, L4_SRC_PORT, IPV4_DST_ADDR, L4_DST_PORT, PROTOCOL, L7_PROTO, IN_BYTES, IN_PKTS, OUT_BYTES, OUT_PKTS, TCP_FLAGS, CLIENT_TCP_FLAGS, SERVER_TCP_FLAGS, FLOW_DURATION_MILLISECONDS, DURATION_IN, DURATION_OUT, MIN_TTL, MAX_TTL, LONGEST_FLOW_PKT, SHORTEST_FLOW_PKT, MIN_IP_PKT_LEN, MAX_IP_PKT_LEN, SRC_TO_DST_SECOND_BYTES, DST_TO_SRC_SECOND_BYTES, RETRANSMITTED_IN_BYTES, RETRANSMITTED_IN_PKTS, RETRANSMITTED_OUT_BYTES, RETRANSMITTED_OUT_PKTS, SRC_TO_DST_AVG_THROUGHPUT, DST_TO_SRC_AVG_THROUGHPUT, NUM_PKTS_UP_TO_128_BYTES, NUM_PKTS_128_TO_256_BYTES, NUM_PKTS_256_TO_512_BYTES, NUM_PKTS_512_TO_1024_BYTES, NUM_PKTS_1024_TO_1514_BYTES, TCP_WIN_MAX_IN, TCP_WIN_MAX_OUT, ICMP_TYPE, ICMP_IPV4_TYPE, DNS_QUERY_ID, DNS_QUERY_TYPE, DNS_TTL_ANSWER, FTP_COMMAND_RET_CODE, FLOW_START, Label, Attack, Scenario, family, edr_seen, edr_anc_out, edr_tree_hosts, edr_par_spawn, edr_self_conns, edr_age, edr_in_seen, edr_in_spawn, edr_in_fanin, edr_rem_anc FROM idslab_ml.flows WHERE capture = 'ent/pilot1/span' ORDER BY row_id FORMAT TSVWithNames",
+      "rows": 18533,
+      "sha256_canonical_csv": "3f863c065c35265b0ff6029c11723ea8f7f3866fa745bd26068a1cb6d5badbd5",
+      "family_counts": {
+        "benign": 17324,
+        "recon_scan": 1113,
+        "c2_tasking_beacon": 59,
+        "exfiltration": 17,
+        "lateral_movement": 8,
+        "exploitation": 8,
+        "l2_attack": 3,
+        "brute_force": 1
+      }
+    },
+    "ent/pilot1/erspan": {
+      "query": "SELECT row_id, IPV4_SRC_ADDR, L4_SRC_PORT, IPV4_DST_ADDR, L4_DST_PORT, PROTOCOL, L7_PROTO, IN_BYTES, IN_PKTS, OUT_BYTES, OUT_PKTS, TCP_FLAGS, CLIENT_TCP_FLAGS, SERVER_TCP_FLAGS, FLOW_DURATION_MILLISECONDS, DURATION_IN, DURATION_OUT, MIN_TTL, MAX_TTL, LONGEST_FLOW_PKT, SHORTEST_FLOW_PKT, MIN_IP_PKT_LEN, MAX_IP_PKT_LEN, SRC_TO_DST_SECOND_BYTES, DST_TO_SRC_SECOND_BYTES, RETRANSMITTED_IN_BYTES, RETRANSMITTED_IN_PKTS, RETRANSMITTED_OUT_BYTES, RETRANSMITTED_OUT_PKTS, SRC_TO_DST_AVG_THROUGHPUT, DST_TO_SRC_AVG_THROUGHPUT, NUM_PKTS_UP_TO_128_BYTES, NUM_PKTS_128_TO_256_BYTES, NUM_PKTS_256_TO_512_BYTES, NUM_PKTS_512_TO_1024_BYTES, NUM_PKTS_1024_TO_1514_BYTES, TCP_WIN_MAX_IN, TCP_WIN_MAX_OUT, ICMP_TYPE, ICMP_IPV4_TYPE, DNS_QUERY_ID, DNS_QUERY_TYPE, DNS_TTL_ANSWER, FTP_COMMAND_RET_CODE, FLOW_START, Label, Attack, Scenario, family, edr_seen, edr_anc_out, edr_tree_hosts, edr_par_spawn, edr_self_conns, edr_age, edr_in_seen, edr_in_spawn, edr_in_fanin, edr_rem_anc FROM idslab_ml.flows WHERE capture = 'ent/pilot1/erspan' ORDER BY row_id FORMAT TSVWithNames",
+      "rows": 18533,
+      "sha256_canonical_csv": "1c6abb15d24c45ab6d51e99fa098d1922fba55c5be054ee9e08930445e5a73e2",
+      "family_counts": {
+        "benign": 17324,
+        "recon_scan": 1113,
+        "c2_tasking_beacon": 59,
+        "exfiltration": 17,
+        "lateral_movement": 8,
+        "exploitation": 8,
+        "l2_attack": 3,
+        "brute_force": 1
+      }
+    },
+    "ent/entTLS1/span": {
+      "query": "SELECT row_id, IPV4_SRC_ADDR, L4_SRC_PORT, IPV4_DST_ADDR, L4_DST_PORT, PROTOCOL, L7_PROTO, IN_BYTES, IN_PKTS, OUT_BYTES, OUT_PKTS, TCP_FLAGS, CLIENT_TCP_FLAGS, SERVER_TCP_FLAGS, FLOW_DURATION_MILLISECONDS, DURATION_IN, DURATION_OUT, MIN_TTL, MAX_TTL, LONGEST_FLOW_PKT, SHORTEST_FLOW_PKT, MIN_IP_PKT_LEN, MAX_IP_PKT_LEN, SRC_TO_DST_SECOND_BYTES, DST_TO_SRC_SECOND_BYTES, RETRANSMITTED_IN_BYTES, RETRANSMITTED_IN_PKTS, RETRANSMITTED_OUT_BYTES, RETRANSMITTED_OUT_PKTS, SRC_TO_DST_AVG_THROUGHPUT, DST_TO_SRC_AVG_THROUGHPUT, NUM_PKTS_UP_TO_128_BYTES, NUM_PKTS_128_TO_256_BYTES, NUM_PKTS_256_TO_512_BYTES, NUM_PKTS_512_TO_1024_BYTES, NUM_PKTS_1024_TO_1514_BYTES, TCP_WIN_MAX_IN, TCP_WIN_MAX_OUT, ICMP_TYPE, ICMP_IPV4_TYPE, DNS_QUERY_ID, DNS_QUERY_TYPE, DNS_TTL_ANSWER, FTP_COMMAND_RET_CODE, FLOW_START, Label, Attack, Scenario, family, edr_seen, edr_anc_out, edr_tree_hosts, edr_par_spawn, edr_self_conns, edr_age, edr_in_seen, edr_in_spawn, edr_in_fanin, edr_rem_anc FROM idslab_ml.flows WHERE capture = 'ent/entTLS1/span' ORDER BY row_id FORMAT TSVWithNames",
+      "rows": 543517,
+      "sha256_canonical_csv": "d7f445e93cbe8ab187e0e7ac22ceb9287c73ea564480abc5b72af1028f08e5b1",
+      "family_counts": {
+        "benign": 531340,
+        "l2_attack": 10429,
+        "recon_scan": 1186,
+        "c2_tasking_beacon": 379,
+        "exploitation": 82,
+        "exfiltration": 55,
+        "brute_force": 33,
+        "lateral_movement": 13
+      }
+    },
+    "ent/entTLS1/erspan": {
+      "query": "SELECT row_id, IPV4_SRC_ADDR, L4_SRC_PORT, IPV4_DST_ADDR, L4_DST_PORT, PROTOCOL, L7_PROTO, IN_BYTES, IN_PKTS, OUT_BYTES, OUT_PKTS, TCP_FLAGS, CLIENT_TCP_FLAGS, SERVER_TCP_FLAGS, FLOW_DURATION_MILLISECONDS, DURATION_IN, DURATION_OUT, MIN_TTL, MAX_TTL, LONGEST_FLOW_PKT, SHORTEST_FLOW_PKT, MIN_IP_PKT_LEN, MAX_IP_PKT_LEN, SRC_TO_DST_SECOND_BYTES, DST_TO_SRC_SECOND_BYTES, RETRANSMITTED_IN_BYTES, RETRANSMITTED_IN_PKTS, RETRANSMITTED_OUT_BYTES, RETRANSMITTED_OUT_PKTS, SRC_TO_DST_AVG_THROUGHPUT, DST_TO_SRC_AVG_THROUGHPUT, NUM_PKTS_UP_TO_128_BYTES, NUM_PKTS_128_TO_256_BYTES, NUM_PKTS_256_TO_512_BYTES, NUM_PKTS_512_TO_1024_BYTES, NUM_PKTS_1024_TO_1514_BYTES, TCP_WIN_MAX_IN, TCP_WIN_MAX_OUT, ICMP_TYPE, ICMP_IPV4_TYPE, DNS_QUERY_ID, DNS_QUERY_TYPE, DNS_TTL_ANSWER, FTP_COMMAND_RET_CODE, FLOW_START, Label, Attack, Scenario, family, edr_seen, edr_anc_out, edr_tree_hosts, edr_par_spawn, edr_self_conns, edr_age, edr_in_seen, edr_in_spawn, edr_in_fanin, edr_rem_anc FROM idslab_ml.flows WHERE capture = 'ent/entTLS1/erspan' ORDER BY row_id FORMAT TSVWithNames",
+      "rows": 543558,
+      "sha256_canonical_csv": "5a8bf425291918db3406202f3d48c5c409bf77fcf4c63fde5f23b8701da797b2",
+      "family_counts": {
+        "benign": 531382,
+        "l2_attack": 10428,
+        "recon_scan": 1186,
+        "c2_tasking_beacon": 379,
+        "exploitation": 82,
+        "exfiltration": 55,
+        "brute_force": 33,
+        "lateral_movement": 13
+      }
+    }
+  },
+  "results": [
+    {
+      "set": "ent/entTLS1/span",
+      "n": 543517,
+      "far": 0.001,
+      "mean_recall": 0.7052,
+      "macro_f1": 0.5922,
+      "binary_f1": {
+        "precision": 0.9545,
+        "recall": 0.958,
+        "f1": 0.9563
+      },
+      "recall": {
+        "brute_force": {
+          "n": 33,
+          "recall": 1.0,
+          "class_recall": 1.0
+        },
+        "c2_tasking_beacon": {
+          "n": 379,
+          "recall": 0.19,
+          "class_recall": 0.1557
+        },
+        "exfiltration": {
+          "n": 55,
+          "recall": 0.7273,
+          "class_recall": 0.7273
+        },
+        "exploitation": {
+          "n": 82,
+          "recall": 0.1829,
+          "class_recall": 0.1829
+        },
+        "l2_attack": {
+          "n": 10429,
+          "recall": 0.9981,
+          "class_recall": 0.9981
+        },
+        "lateral_movement": {
+          "n": 13,
+          "recall": 0.9231,
+          "class_recall": 0.9231
+        },
+        "recon_scan": {
+          "n": 1186,
+          "recall": 0.9148,
+          "class_recall": 0.9123
+        }
+      },
+      "invariance": {
+        "ttl": {
+          "flip_rate": 0.0735,
+          "recall_delta": {
+            "benign": -0.0,
+            "brute_force": 0.0,
+            "c2_tasking_beacon": -0.0053,
+            "exfiltration": -0.0182,
+            "exploitation": 0.0,
+            "l2_attack": -0.79,
+            "lateral_movement": 0.0,
+            "recon_scan": 0.0
+          },
+          "grade": "WARN"
+        },
+        "dst_port": {
+          "flip_rate": 0.0,
+          "recall_delta": {
+            "benign": 0.0,
+            "brute_force": 0.0,
+            "c2_tasking_beacon": 0.0,
+            "exfiltration": 0.0,
+            "exploitation": 0.0,
+            "l2_attack": -0.0004,
+            "lateral_movement": 0.0,
+            "recon_scan": 0.0
+          },
+          "grade": "PASS"
+        },
+        "src_port": {
+          "flip_rate": 0.0919,
+          "recall_delta": {
+            "benign": 0.0,
+            "brute_force": 0.0,
+            "c2_tasking_beacon": -0.0026,
+            "exfiltration": 0.0,
+            "exploitation": 0.0,
+            "l2_attack": -0.9889,
+            "lateral_movement": 0.0,
+            "recon_scan": 0.0
+          },
+          "grade": "WARN"
+        },
+        "tcp_win": {
+          "flip_rate": 0.0,
+          "recall_delta": {
+            "benign": 0.0,
+            "brute_force": 0.0,
+            "c2_tasking_beacon": 0.0,
+            "exfiltration": 0.0,
+            "exploitation": 0.0,
+            "l2_attack": 0.0,
+            "lateral_movement": 0.0,
+            "recon_scan": 0.0
+          },
+          "grade": "PASS"
+        },
+        "edr_seen": {
+          "flip_rate": 0.0,
+          "recall_delta": {
+            "benign": 0.0,
+            "brute_force": 0.0,
+            "c2_tasking_beacon": 0.0,
+            "exfiltration": 0.0,
+            "exploitation": 0.0,
+            "l2_attack": 0.0,
+            "lateral_movement": 0.0,
+            "recon_scan": 0.0
+          },
+          "grade": "info"
+        },
+        "load": {
+          "flip_rate": 0.0007,
+          "k": 16.0,
+          "recall_delta": {
+            "benign": 0.0002,
+            "brute_force": 0.0,
+            "c2_tasking_beacon": -0.0079,
+            "exfiltration": -0.0182,
+            "exploitation": 0.0366,
+            "l2_attack": 0.0,
+            "lateral_movement": 0.0769,
+            "recon_scan": 0.0194
+          },
+          "grade": "PASS"
+        }
+      }
+    },
+    {
+      "set": "ent/entTLS1/erspan",
+      "n": 543558,
+      "far": 0.0012,
+      "mean_recall": 0.712,
+      "macro_f1": 0.5419,
+      "binary_f1": {
+        "precision": 0.9479,
+        "recall": 0.957,
+        "f1": 0.9524
+      },
+      "recall": {
+        "brute_force": {
+          "n": 33,
+          "recall": 1.0,
+          "class_recall": 1.0
+        },
+        "c2_tasking_beacon": {
+          "n": 379,
+          "recall": 0.1557,
+          "class_recall": 0.124
+        },
+        "exfiltration": {
+          "n": 55,
+          "recall": 0.7091,
+          "class_recall": 0.7091
+        },
+        "exploitation": {
+          "n": 82,
+          "recall": 0.2073,
+          "class_recall": 0.2073
+        },
+        "l2_attack": {
+          "n": 10428,
+          "recall": 0.9981,
+          "class_recall": 0.9981
+        },
+        "lateral_movement": {
+          "n": 13,
+          "recall": 1.0,
+          "class_recall": 1.0
+        },
+        "recon_scan": {
+          "n": 1186,
+          "recall": 0.914,
+          "class_recall": 0.9115
+        }
+      },
+      "invariance": {
+        "ttl": {
+          "flip_rate": 0.0728,
+          "recall_delta": {
+            "benign": 0.0,
+            "brute_force": 0.0,
+            "c2_tasking_beacon": -0.0053,
+            "exfiltration": 0.0,
+            "exploitation": 0.0,
+            "l2_attack": -0.7826,
+            "lateral_movement": -0.0769,
+            "recon_scan": 0.0
+          },
+          "grade": "WARN"
+        },
+        "dst_port": {
+          "flip_rate": 0.0001,
+          "recall_delta": {
+            "benign": 0.0,
+            "brute_force": 0.0,
+            "c2_tasking_beacon": 0.0,
+            "exfiltration": 0.0,
+            "exploitation": 0.0,
+            "l2_attack": -0.0013,
+            "lateral_movement": 0.0,
+            "recon_scan": 0.0
+          },
+          "grade": "PASS"
+        },
+        "src_port": {
+          "flip_rate": 0.0918,
+          "recall_delta": {
+            "benign": 0.0,
+            "brute_force": 0.0,
+            "c2_tasking_beacon": -0.0026,
+            "exfiltration": 0.0,
+            "exploitation": 0.0,
+            "l2_attack": -0.9878,
+            "lateral_movement": 0.0,
+            "recon_scan": 0.0
+          },
+          "grade": "WARN"
+        },
+        "tcp_win": {
+          "flip_rate": 0.0,
+          "recall_delta": {
+            "benign": 0.0,
+            "brute_force": 0.0,
+            "c2_tasking_beacon": 0.0,
+            "exfiltration": 0.0,
+            "exploitation": 0.0,
+            "l2_attack": 0.0,
+            "lateral_movement": 0.0,
+            "recon_scan": 0.0
+          },
+          "grade": "PASS"
+        },
+        "edr_seen": {
+          "flip_rate": 0.0,
+          "recall_delta": {
+            "benign": 0.0,
+            "brute_force": 0.0,
+            "c2_tasking_beacon": 0.0,
+            "exfiltration": 0.0,
+            "exploitation": 0.0,
+            "l2_attack": 0.0,
+            "lateral_movement": 0.0,
+            "recon_scan": 0.0
+          },
+          "grade": "info"
+        },
+        "load": {
+          "flip_rate": 0.0008,
+          "k": 16.0,
+          "recall_delta": {
+            "benign": 0.0002,
+            "brute_force": 0.0,
+            "c2_tasking_beacon": -0.0106,
+            "exfiltration": 0.0,
+            "exploitation": 0.0366,
+            "l2_attack": 0.0,
+            "lateral_movement": 0.0,
+            "recon_scan": 0.0194
+          },
+          "grade": "PASS"
+        }
+      }
+    }
+  ]
+}

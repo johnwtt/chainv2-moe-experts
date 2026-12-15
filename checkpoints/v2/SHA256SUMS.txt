@@ -1,0 +1,1 @@
+a8d993760021fde93ce4273c8a607b5dbec000adba89cd0b3cfd009a10f1bb13  chainmoe-v2-modernbert-base.tar.gz

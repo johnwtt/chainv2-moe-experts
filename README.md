@@ -32,6 +32,15 @@ Calibrated strictly on held-out training benign (`241,894` flows, `--mitigate --
 
 V3 (`--specialists c2_tasking_beacon exfiltration exploitation lateral_movement --extra-attack-caps capR8 capR9 --clean-cal --attack-per-batch 24 --edr-dropout 0.10`) targets `>= 80%` on both `c2_tasking_beacon` and `exploitation`.
 
+## Pre-Trained V2 Checkpoint (`v2.0.0` Release)
+
+The pre-trained 149M `ModernBERT-base + ChainMoE` V2 weights (`weights.pt`, tokenizer, `policy.json`, and `entTLS1` evaluation JSON) are published as a GitHub Release asset (`531 MB`, SHA-256 in [checkpoints/v2/SHA256SUMS.txt](checkpoints/v2/SHA256SUMS.txt)):
+
+```bash
+gh release download v2.0.0 -R johnwtt/chainv2-moe-experts -p "chainmoe-v2-modernbert-base.tar.gz"
+tar -xzf chainmoe-v2-modernbert-base.tar.gz
+```
+
 ## Tests
 
 ```bash
