@@ -58,9 +58,17 @@ def load_extra_attack_captures(caps, use_long=True):
     """Load attack-only rows (in CLASSES) from extra ClickHouse captures with full causal context."""
     parts = []
     valid = set(CLASSES) - {"benign"}
+    fields = ["row_id", *mldb.NETFLOW, "FLOW_START", "Label", "Attack", "Scenario",
+              "family", *mldb.EDR, *mldb.LAT]
     for c in caps:
-        df = mldb.load_capture(c)
+        query = (f"SELECT {', '.join(fields)} FROM {mldb.DB}.flows "
+                 f"WHERE capture = '{c}' ORDER BY row_id")
+        df = mldb.df(query)
+        if df.empty:
+            continue
+        df = df.drop(columns=["row_id"], errors="ignore")
         df["capture"] = c
+        df["run"] = c.split("/")[-1]
         df.loc[:, V.CTX_COLS] = B.causal_context(df).to_numpy()
         if use_long:
             df.loc[:, B.CTX_LONG_COLS] = B.add_context_long(df)[B.CTX_LONG_COLS].to_numpy()
