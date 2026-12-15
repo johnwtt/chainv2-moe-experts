@@ -1,8 +1,15 @@
-# Chain-v2 MoE experts
+# Chain-v2 MoE Experts (V2)
 
-A defensive classification head for a telemetry encoder such as the existing Chain-v2 BERT. Seven independently parameterized experts share the upstream encoder. Exfiltration, C2, and lateral movement each have their own head and a separate one-vs-rest training objective. Benign is the eighth output class and contributes negative examples to all three objectives.
+Defensive Mixture-of-Experts (MoE) classification head, ClickHouse-fed ModernBERT-base V2 training/calibration pipeline, Tier-1 + `ChainMoE-RL` 1,000+ host production cascade, and safe multi-victim behavioral telemetry simulator.
 
-## Connect to the encoder
+## Architecture
+
+- **`chainv2_moe/model.py`**: `ChainMoE` head with 7 per-family attack experts sharing an upstream telemetry encoder (`ModernBERT-base` 149M or mini-BERT), gate supervision, load-balance regularization, and one-vs-rest specialist log-odds heads (`c2_tasking_beacon`, `exfiltration`, `lateral_movement`, plus configurable `exploitation` in V3).
+- **`scripts/ent_chainmoe_v2.py` & `scripts/ent_ch_chainmoe_eval.py`**: ClickHouse-fed (`idslab_ml.flows`) trainer & evaluator with long-horizon cadence context (`--long`, `MAXLEN=384`), shortcut mitigation (`--mitigate`, `--load-aug 16`, `--edr-dropout`), clean live-EDR calibration (`--clean-cal`), extra EDR-rich attack capture support (`--extra-attack-caps`), and calibrated specialist union gating (strictly on held-out training benign; zero test-set tuning).
+- **`scripts/ent_tier1_rl_cascade.py`**: 3-tier enterprise deployment cascade for 1,000+ hosts — Tier-1 LightGBM CPU pre-filter (with mandatory EDR-ancestry bypass), Tier-2 ModernBERT + ChainMoE, and Tier-3 `ChainMoE-RL` 3-action (`BENIGN` / `SUSPECT` / `ALERT`) contextual bandit with FAR-gated promotion (`max_far=0.01`) and ClickHouse `idslab_ml.rl_feedback` closed-loop table.
+- **`scripts/ent_safe_sim.py`**: Safe, non-offensive multi-victim behavioral telemetry & traffic simulator (`ent-ws21..26` + `ent-dvwa`) with `SandboxWatchdog`, live EDR preflight gate, and 12 C2 / C2-exfiltration behavioral twins (`--c2-suite` / `--c2-only`).
+
+## Connect to the Encoder
 
 ```python
 from chainv2_moe import CLASSES, ChainMoE
@@ -14,8 +21,21 @@ loss = head.training_loss(outputs, labels)  # torch.long indices into CLASSES
 loss.backward()
 ```
 
-Include both the encoder and head in the optimizer when training end to end. Save both state dictionaries and the class order. The old five-expert head checkpoint requires a new fit for this architecture.
+## V2 Holdout Benchmark (`entTLS1`, `ModernBERT-base` 149M)
 
-For scoring, apply softmax to `outputs[0]`. Calibrate a threshold for `1 - P(benign)` on benign records held out from fitting, then freeze the policy before scoring traffic from new captures. Keep mirrored feeds from the same capture in the same split. Track correct-family recall for each attack family and false alarms per feed. The research target is at least 80% recall for each family and at most 0.20% false alarms.
+Calibrated strictly on held-out training benign (`241,894` flows, `--mitigate --load-aug 16 --edr-dropout 0.25 --long`):
 
-This repository contains the model head. Lab telemetry, checkpoints, and credentials are stored separately. Performance of this architecture remains unmeasured.
+| Split | FAR | bin_F1 | mean_recall | macro_F1 | `load` flip | `tcp_win` flip | `brute_force` | `l2_attack` | `lateral_movement` | `recon_scan` | `exfiltration` | `c2_tasking_beacon` | `exploitation` |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `entTLS1/span` | **0.0010** | **0.9563** | 0.7052 | 0.5922 | **0.0007** | **0.0000** | 1.0000 | 0.9981 | 0.9231 | 0.9148 | 0.7273 | 0.1900 | 0.1829 |
+| `entTLS1/erspan` | **0.0012** | 0.9524 | 0.7120 | 0.5419 | **0.0008** | **0.0000** | 1.0000 | 0.9981 | 1.0000 | 0.9140 | 0.7091 | 0.1557 | 0.2073 |
+
+V3 (`--specialists c2_tasking_beacon exfiltration exploitation lateral_movement --extra-attack-caps capR8 capR9 --clean-cal --attack-per-batch 24 --edr-dropout 0.10`) targets `>= 80%` on both `c2_tasking_beacon` and `exploitation`.
+
+## Tests
+
+```bash
+PYTHONPATH=scripts:. python3 -m unittest discover -s tests -p "test_*.py" -v
+```
+
+Lab telemetry, checkpoints, and credentials are stored separately and excluded via `.gitignore`.

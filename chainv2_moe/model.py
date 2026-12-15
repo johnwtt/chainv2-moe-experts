@@ -15,8 +15,9 @@ SPECIALISTS = ("c2_tasking_beacon", "exfiltration", "lateral_movement")
 class ChainMoE(nn.Module):
     """Shared representation with one independently parameterized head per attack family."""
 
-    def __init__(self, hidden_size: int, expert_width: int = 128):
+    def __init__(self, hidden_size: int, expert_width: int = 128, specialists=None):
         super().__init__()
+        self.specialists = tuple(specialists) if specialists is not None else None
         self.gate = nn.Linear(hidden_size, len(EXPERTS))
         self.experts = nn.ModuleDict({
             name: nn.Sequential(
@@ -43,7 +44,8 @@ class ChainMoE(nn.Module):
             loss = loss + 0.3 * F.cross_entropy(gate_logits[attacks], labels[attacks] - 1)
 
         specialist_losses = []
-        for family in SPECIALISTS:
+        active_specialists = self.specialists if self.specialists is not None else SPECIALISTS
+        for family in active_specialists:
             index = CLASSES.index(family)
             expert = expert_logits[:, index - 1, :]
             others = torch.cat((expert[:, :index], expert[:, index + 1:]), dim=1)
