@@ -230,33 +230,40 @@ def aggregate_c2_session_scores(
     scores: np.ndarray,
     threshold: float,
     *,
+    dst_ports: Optional[Sequence[int]] = None,
+    seed_threshold: Optional[float] = None,
     window_s: float = 600.0,
     min_hits: int = 2,
     boost: float = 2.5,
 ) -> np.ndarray:
     """
     Causal host-peer session aggregation for low-and-slow / edr_seen=0 C2 beacons.
-    Strictly past-or-current (zero future leakage): once a (src_ip, dst_ip) pair has
-    accumulated >= min_hits high-confidence hits (>= threshold) inside the trailing
-    window_s seconds, subsequent flows in that active session receive +boost to their
-    specialist score.
+    Strictly past-or-current (zero future leakage): once a (src_ip, dst_ip[, dst_port])
+    session has accumulated >= min_hits high-confidence seed hits (>= seed_threshold)
+    inside the trailing window_s seconds, subsequent flows in that active session receive
+    +boost to their specialist score.
     """
     n = len(scores)
     out = np.asarray(scores, dtype=np.float64).copy()
     if n == 0:
         return out
+    s_thr = float(threshold if seed_threshold is None else seed_threshold)
     ts_arr = np.asarray(timestamps, dtype=np.float64)
     order = np.argsort(ts_arr, kind="mergesort")
-    active_hits: Dict[Tuple[str, str], deque] = {}
+    active_hits: Dict[Tuple, deque] = {}
 
     for idx in order:
-        key = (str(src_ips[idx]), str(dst_ips[idx]))
+        key = (
+            (str(src_ips[idx]), str(dst_ips[idx]), int(dst_ports[idx]))
+            if dst_ports is not None
+            else (str(src_ips[idx]), str(dst_ips[idx]))
+        )
         t = float(ts_arr[idx])
         q = active_hits.setdefault(key, deque())
         while q and (t - q[0]) > window_s:
             q.popleft()
         prior_hits = len(q)
-        if out[idx] >= threshold:
+        if out[idx] >= s_thr:
             q.append(t)
         elif prior_hits >= min_hits:
             out[idx] = max(out[idx] + float(boost), float(threshold))

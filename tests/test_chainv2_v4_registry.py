@@ -59,6 +59,12 @@ class ModularV4RegistryTests(unittest.TestCase):
         # Unrelated host (10.20.0.24) is untouched
         self.assertEqual(agg[4], -3.0)
 
+        # High seed_threshold prevents marginal hits from seeding benign sessions
+        agg_strict = aggregate_c2_session_scores(
+            src, dst, ts, raw, thr, dst_ports=[8443, 8443, 8443, 8443, 443], seed_threshold=3.0, window_s=600.0, min_hits=2
+        )
+        self.assertEqual(agg_strict[3], -2.0)
+
 
 if __name__ == "__main__":
     unittest.main()
