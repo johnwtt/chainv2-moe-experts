@@ -76,7 +76,7 @@ def extract_causal_pair_cadence(df: pd.DataFrame, window_s: float = 900.0) -> np
         t = ts[idx]
         q = hist.get(key)
         if q is None:
-            q = deque()
+            q = deque(maxlen=64)
             hist[key] = q
         while q and (t - q[0][0]) > window_s:
             q.popleft()

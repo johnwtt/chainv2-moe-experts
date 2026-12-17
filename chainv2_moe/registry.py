@@ -206,16 +206,14 @@ class SpecialistRegistry:
     @classmethod
     def load_dir(cls, directory: str | Path, device: str = "cpu") -> "SpecialistRegistry":
         d = Path(directory)
-        metas = sorted(d.glob("*.json"))
+        metas = [mp for mp in sorted(d.glob("*.json")) if (d / f"{mp.stem}.pt").exists()]
         if not metas:
-            raise FileNotFoundError(f"No specialist *.json metadata found in {d}")
+            raise FileNotFoundError(f"No neural specialist *.pt/*.json pair found in {d}")
         first = json.loads(metas[0].read_text())
         reg = cls(hidden_size=int(first["hidden_size"]), width=int(first.get("width", 128)), device=device)
         for mp in metas:
             name = mp.stem
             pt_path = d / f"{name}.pt"
-            if not pt_path.exists():
-                continue
             info = json.loads(mp.read_text())
             head = SpecialistHead(int(info["hidden_size"]), width=int(info.get("width", 128)))
             head.load_state_dict(torch.load(pt_path, map_location=device, weights_only=True))
