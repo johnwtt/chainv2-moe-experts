@@ -1,0 +1,435 @@
+{
+  "v3_checkpoint": "ent/results/entTLS1_chainMoE_v3_modernbert_c2_exp80.checkpoint",
+  "v4_plugins": "ent/results/entTLS1_chainMoE_v4_modular.specialists",
+  "c2_seed_thr": 14.22031307220459,
+  "rl_promotion_gate": {
+    "approved": true,
+    "cal_alert_far": 0.0,
+    "cal_suspect_rate": 1.0,
+    "max_far": 0.01
+  },
+  "results": [
+    {
+      "set": "ent/entTLS1/span|hybrid_v3_v4",
+      "n": 543517,
+      "far": 0.005,
+      "mean_recall": 0.802,
+      "macro_f1": 0.5395,
+      "binary_f1": {
+        "precision": 0.8148,
+        "recall": 0.9683,
+        "f1": 0.8849
+      },
+      "recall": {
+        "brute_force": {
+          "n": 33,
+          "recall": 1.0,
+          "class_recall": 1.0
+        },
+        "c2_tasking_beacon": {
+          "n": 379,
+          "recall": 0.2718,
+          "class_recall": 0.2427
+        },
+        "exfiltration": {
+          "n": 55,
+          "recall": 0.6364,
+          "class_recall": 0.6364
+        },
+        "exploitation": {
+          "n": 82,
+          "recall": 1.0,
+          "class_recall": 1.0
+        },
+        "l2_attack": {
+          "n": 10429,
+          "recall": 0.9988,
+          "class_recall": 0.9986
+        },
+        "lateral_movement": {
+          "n": 13,
+          "recall": 0.7692,
+          "class_recall": 0.7692
+        },
+        "recon_scan": {
+          "n": 1186,
+          "recall": 0.9376,
+          "class_recall": 0.9334
+        }
+      }
+    },
+    {
+      "set": "ent/entTLS1/span|hybrid_v3_v4_c2sess_strict",
+      "n": 543517,
+      "far": 0.0065,
+      "mean_recall": 0.8054,
+      "macro_f1": 0.5357,
+      "binary_f1": {
+        "precision": 0.7729,
+        "recall": 0.969,
+        "f1": 0.8599
+      },
+      "recall": {
+        "brute_force": {
+          "n": 33,
+          "recall": 1.0,
+          "class_recall": 1.0
+        },
+        "c2_tasking_beacon": {
+          "n": 379,
+          "recall": 0.2955,
+          "class_recall": 0.2665
+        },
+        "exfiltration": {
+          "n": 55,
+          "recall": 0.6364,
+          "class_recall": 0.6364
+        },
+        "exploitation": {
+          "n": 82,
+          "recall": 1.0,
+          "class_recall": 1.0
+        },
+        "l2_attack": {
+          "n": 10429,
+          "recall": 0.9988,
+          "class_recall": 0.9986
+        },
+        "lateral_movement": {
+          "n": 13,
+          "recall": 0.7692,
+          "class_recall": 0.7692
+        },
+        "recon_scan": {
+          "n": 1186,
+          "recall": 0.9376,
+          "class_recall": 0.9334
+        }
+      }
+    },
+    {
+      "set": "ent/entTLS1/span|tier1_plus_hybrid_v4",
+      "n": 543517,
+      "far": 0.0047,
+      "mean_recall": 0.802,
+      "macro_f1": 0.5461,
+      "binary_f1": {
+        "precision": 0.8263,
+        "recall": 0.9683,
+        "f1": 0.8917
+      },
+      "recall": {
+        "brute_force": {
+          "n": 33,
+          "recall": 1.0,
+          "class_recall": 1.0
+        },
+        "c2_tasking_beacon": {
+          "n": 379,
+          "recall": 0.2718,
+          "class_recall": 0.2427
+        },
+        "exfiltration": {
+          "n": 55,
+          "recall": 0.6364,
+          "class_recall": 0.6364
+        },
+        "exploitation": {
+          "n": 82,
+          "recall": 1.0,
+          "class_recall": 1.0
+        },
+        "l2_attack": {
+          "n": 10429,
+          "recall": 0.9988,
+          "class_recall": 0.9986
+        },
+        "lateral_movement": {
+          "n": 13,
+          "recall": 0.7692,
+          "class_recall": 0.7692
+        },
+        "recon_scan": {
+          "n": 1186,
+          "recall": 0.9376,
+          "class_recall": 0.9334
+        }
+      },
+      "tier1_benchmark": {
+        "rows": 543517,
+        "throughput_flows_per_sec": 410357.0,
+        "benign_passed_pct": 36.04,
+        "benign_shed_pct": 63.96,
+        "attack_recall_passed_pct": 99.93
+      },
+      "effective_cascade_flows_per_sec": 464.3
+    },
+    {
+      "set": "ent/entTLS1/span|cascade_tier3_rl_alert",
+      "n": 543517,
+      "far": 0.0,
+      "mean_recall": 0.0,
+      "macro_f1": 0.1236,
+      "binary_f1": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "recall": {
+        "brute_force": {
+          "n": 33,
+          "recall": 0.0,
+          "class_recall": 0.0
+        },
+        "c2_tasking_beacon": {
+          "n": 379,
+          "recall": 0.0,
+          "class_recall": 0.0
+        },
+        "exfiltration": {
+          "n": 55,
+          "recall": 0.0,
+          "class_recall": 0.0
+        },
+        "exploitation": {
+          "n": 82,
+          "recall": 0.0,
+          "class_recall": 0.0
+        },
+        "l2_attack": {
+          "n": 10429,
+          "recall": 0.0,
+          "class_recall": 0.0
+        },
+        "lateral_movement": {
+          "n": 13,
+          "recall": 0.0,
+          "class_recall": 0.0
+        },
+        "recon_scan": {
+          "n": 1186,
+          "recall": 0.0,
+          "class_recall": 0.0
+        }
+      },
+      "rl_suspect_plus_alert_mean_recall": 0.9973,
+      "rl_promotion_gate": {
+        "approved": true,
+        "cal_alert_far": 0.0,
+        "cal_suspect_rate": 1.0,
+        "max_far": 0.01
+      }
+    },
+    {
+      "set": "ent/entTLS1/erspan|hybrid_v3_v4",
+      "n": 543558,
+      "far": 0.0222,
+      "mean_recall": 0.8223,
+      "macro_f1": 0.461,
+      "binary_f1": {
+        "precision": 0.5003,
+        "recall": 0.9679,
+        "f1": 0.6596
+      },
+      "recall": {
+        "brute_force": {
+          "n": 33,
+          "recall": 1.0,
+          "class_recall": 1.0
+        },
+        "c2_tasking_beacon": {
+          "n": 379,
+          "recall": 0.2322,
+          "class_recall": 0.2137
+        },
+        "exfiltration": {
+          "n": 55,
+          "recall": 0.8182,
+          "class_recall": 0.8182
+        },
+        "exploitation": {
+          "n": 82,
+          "recall": 1.0,
+          "class_recall": 1.0
+        },
+        "l2_attack": {
+          "n": 10428,
+          "recall": 0.9988,
+          "class_recall": 0.9986
+        },
+        "lateral_movement": {
+          "n": 13,
+          "recall": 0.7692,
+          "class_recall": 0.7692
+        },
+        "recon_scan": {
+          "n": 1186,
+          "recall": 0.9376,
+          "class_recall": 0.9334
+        }
+      }
+    },
+    {
+      "set": "ent/entTLS1/erspan|hybrid_v3_v4_c2sess_strict",
+      "n": 543558,
+      "far": 0.0308,
+      "mean_recall": 0.8257,
+      "macro_f1": 0.46,
+      "binary_f1": {
+        "precision": 0.4188,
+        "recall": 0.9686,
+        "f1": 0.5847
+      },
+      "recall": {
+        "brute_force": {
+          "n": 33,
+          "recall": 1.0,
+          "class_recall": 1.0
+        },
+        "c2_tasking_beacon": {
+          "n": 379,
+          "recall": 0.2559,
+          "class_recall": 0.2375
+        },
+        "exfiltration": {
+          "n": 55,
+          "recall": 0.8182,
+          "class_recall": 0.8182
+        },
+        "exploitation": {
+          "n": 82,
+          "recall": 1.0,
+          "class_recall": 1.0
+        },
+        "l2_attack": {
+          "n": 10428,
+          "recall": 0.9988,
+          "class_recall": 0.9986
+        },
+        "lateral_movement": {
+          "n": 13,
+          "recall": 0.7692,
+          "class_recall": 0.7692
+        },
+        "recon_scan": {
+          "n": 1186,
+          "recall": 0.9376,
+          "class_recall": 0.9334
+        }
+      }
+    },
+    {
+      "set": "ent/entTLS1/erspan|tier1_plus_hybrid_v4",
+      "n": 543558,
+      "far": 0.0055,
+      "mean_recall": 0.8223,
+      "macro_f1": 0.4876,
+      "binary_f1": {
+        "precision": 0.8001,
+        "recall": 0.9679,
+        "f1": 0.876
+      },
+      "recall": {
+        "brute_force": {
+          "n": 33,
+          "recall": 1.0,
+          "class_recall": 1.0
+        },
+        "c2_tasking_beacon": {
+          "n": 379,
+          "recall": 0.2322,
+          "class_recall": 0.2137
+        },
+        "exfiltration": {
+          "n": 55,
+          "recall": 0.8182,
+          "class_recall": 0.8182
+        },
+        "exploitation": {
+          "n": 82,
+          "recall": 1.0,
+          "class_recall": 1.0
+        },
+        "l2_attack": {
+          "n": 10428,
+          "recall": 0.9988,
+          "class_recall": 0.9986
+        },
+        "lateral_movement": {
+          "n": 13,
+          "recall": 0.7692,
+          "class_recall": 0.7692
+        },
+        "recon_scan": {
+          "n": 1186,
+          "recall": 0.9376,
+          "class_recall": 0.9334
+        }
+      },
+      "tier1_benchmark": {
+        "rows": 543558,
+        "throughput_flows_per_sec": 339448.2,
+        "benign_passed_pct": 37.32,
+        "benign_shed_pct": 62.68,
+        "attack_recall_passed_pct": 99.93
+      },
+      "effective_cascade_flows_per_sec": 448.6
+    },
+    {
+      "set": "ent/entTLS1/erspan|cascade_tier3_rl_alert",
+      "n": 543558,
+      "far": 0.0,
+      "mean_recall": 0.0,
+      "macro_f1": 0.1236,
+      "binary_f1": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "recall": {
+        "brute_force": {
+          "n": 33,
+          "recall": 0.0,
+          "class_recall": 0.0
+        },
+        "c2_tasking_beacon": {
+          "n": 379,
+          "recall": 0.0,
+          "class_recall": 0.0
+        },
+        "exfiltration": {
+          "n": 55,
+          "recall": 0.0,
+          "class_recall": 0.0
+        },
+        "exploitation": {
+          "n": 82,
+          "recall": 0.0,
+          "class_recall": 0.0
+        },
+        "l2_attack": {
+          "n": 10428,
+          "recall": 0.0,
+          "class_recall": 0.0
+        },
+        "lateral_movement": {
+          "n": 13,
+          "recall": 0.0,
+          "class_recall": 0.0
+        },
+        "recon_scan": {
+          "n": 1186,
+          "recall": 0.0,
+          "class_recall": 0.0
+        }
+      },
+      "rl_suspect_plus_alert_mean_recall": 0.9973,
+      "rl_promotion_gate": {
+        "approved": true,
+        "cal_alert_far": 0.0,
+        "cal_suspect_rate": 1.0,
+        "max_far": 0.01
+      }
+    }
+  ]
+}

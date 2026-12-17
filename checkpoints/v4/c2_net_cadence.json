@@ -1,0 +1,10 @@
+{
+  "family": "c2_tasking_beacon",
+  "window_s": 900.0,
+  "cal_q": 0.996,
+  "threshold": 0.005717596440653108,
+  "cal_far": 0.004019,
+  "n_pos": 7623,
+  "n_neg": 323218,
+  "n_cal_benign": 35081
+}
