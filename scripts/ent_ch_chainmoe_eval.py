@@ -32,16 +32,18 @@ def check_neo4j_context(uri="bolt://127.0.0.1:7687", user="neo4j", password=None
     """Check Neo4j connectivity (non-fatal if graph DB is offline or restarting)."""
     try:
         import subprocess
-        pw = password or os.environ.get("IDSLAB_NEO4J_PASSWORD", "")
+        pw = password or os.environ.get("IDSLAB_NEO4J_PASSWORD")
+        if not pw:
+            return {"status": "skipped", "detail": "IDSLAB_NEO4J_PASSWORD not set"}
         r = subprocess.run(
             ["docker", "exec", "idslab-neo4j", "cypher-shell", "-u", user, "-p", pw, "RETURN 1"],
             capture_output=True, text=True, timeout=10,
         )
         if r.returncode == 0:
             return {"status": "connected", "source": "idslab-neo4j"}
-        return {"status": "unavailable", "detail": (r.stderr or r.stdout).strip()[:200]}
+        return {"status": "unavailable", "detail": (r.stderr or r.stdout).replace(pw, "[REDACTED]").strip()[:200]}
     except Exception as exc:
-        return {"status": "unavailable", "detail": str(exc)[:200]}
+        return {"status": "unavailable", "detail": str(exc).replace(pw, "[REDACTED]")[:200]}
 
 
 @torch.no_grad()
@@ -80,7 +82,7 @@ def calibrate_union_thresholds(cal_probs, cal_specs, global_q=0.995, spec_q=0.99
     return g_thr, s_thrs, float(cal_flag.mean())
 
 
-def score_dataset(name, df, probs, specs, g_thr, s_thrs, specialists=None):
+def score_dataset(name, df, probs, specs, g_thr, s_thrs, specialists=None, return_arrays=False):
     specs_list = tuple(specialists) if specialists is not None else tuple(s_thrs.keys())
     ib = CLASSES.index("benign")
     g_score = 1.0 - probs[:, ib]
@@ -118,7 +120,7 @@ def score_dataset(name, df, probs, specs, g_thr, s_thrs, specialists=None):
     prec = tp / (tp + fp) if (tp + fp) else 0.0
     rec = tp / (tp + fn) if (tp + fn) else 0.0
     bin_f1 = 2 * prec * rec / (prec + rec) if (prec + rec) else 0.0
-    return {
+    rep = {
         "set": name,
         "n": int(len(df)),
         "far": round(far, 4),
@@ -127,6 +129,7 @@ def score_dataset(name, df, probs, specs, g_thr, s_thrs, specialists=None):
         "binary_f1": {"precision": round(prec, 4), "recall": round(rec, 4), "f1": round(bin_f1, 4)},
         "recall": per_fam,
     }
+    return (rep, flag, pred_fam) if return_arrays else rep
 
 
 def main():
@@ -138,7 +141,9 @@ def main():
     ap.add_argument("--spec-q", type=float, default=0.9985)
     args = ap.parse_args()
 
-    gpu_guard()
+    import torch as _t
+    if _t.cuda.is_available():
+        gpu_guard()
     TCH.connect()
     neo4j_status = check_neo4j_context()
     policy = json.loads((args.ckpt_dir / "policy.json").read_text())
@@ -173,8 +178,27 @@ def main():
     for tc in args.test:
         tdf = load_with_ctx([tc])
         tp, ts = infer_with_specialists(model, tok, tdf, drop, device)
-        rep = score_dataset(tc, tdf, tp, ts, g_thr, s_thrs)
+        rep, flag, pred_fam = score_dataset(tc, tdf, tp, ts, g_thr, s_thrs, return_arrays=True)
+        import numpy as _np
+        dump = tdf[[c for c in ("IPV4_SRC_ADDR", "IPV4_DST_ADDR", "L4_DST_PORT", "PROTOCOL", "FLOW_START", "edr_seen")
+                    if c in tdf]].copy()
+        dump.insert(0, "family", tdf["family"].to_numpy())
+        dump["flag"], dump["pred_family"] = flag, pred_fam
+        dump_path = f"{str(args.out).rsplit('.', 1)[0]}.{tc.split('/')[1]}_{tc.split('/')[2]}.scores.csv.gz"
+        # %.6g would round epoch seconds to ~3 h and break per-incident windows
+        if "FLOW_START" in dump:
+            dump["FLOW_START"] = dump["FLOW_START"].map("{:.3f}".format)
+        dump.to_csv(dump_path, index=False, float_format="%.6g")
+        rep["scores_csv"] = dump_path
+        def _union(frame):
+            fp, fs = infer_with_specialists(model, tok, frame, drop, device)
+            fl = (1.0 - fp[:, CLASSES.index("benign")]) >= g_thr
+            for f in s_thrs:
+                fl = fl | (fs[f] >= s_thrs[f])
+            return fl
+        rep["invariance"] = CM.invariance_subsampled(_union, tdf)
         results.append(rep)
+        print(f"SCORES_DUMPED {dump_path} flips {{a: v['flip_rate'] for a, v in rep['invariance'].items()}}", flush=True)
         pf = {k: v["recall"] for k, v in rep["recall"].items()}
         print(f"RESULT | {tc} | FAR {rep['far']:.4f} | mean_recall {rep['mean_recall']} | macro_F1 {rep['macro_f1']} | bin_F1 {rep['binary_f1']['f1']} | {pf}", flush=True)
 

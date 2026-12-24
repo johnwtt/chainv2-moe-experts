@@ -1,0 +1,94 @@
+{
+  "encoder": "answerdotai/ModernBERT-base",
+  "classes": [
+    "benign",
+    "brute_force",
+    "c2_tasking_beacon",
+    "exfiltration",
+    "exploitation",
+    "l2_attack",
+    "lateral_movement",
+    "recon_scan"
+  ],
+  "specialists": [
+    "c2_tasking_beacon",
+    "exfiltration",
+    "lateral_movement"
+  ],
+  "extra_attack_caps": [
+    "capR8",
+    "capR9"
+  ],
+  "clean_cal": true,
+  "long": true,
+  "maxlen": 384,
+  "drop": [
+    "TCP_WIN_MAX_IN",
+    "TCP_WIN_MAX_OUT"
+  ],
+  "mitigate": true,
+  "load_aug": 16.0,
+  "edr_dropout": 0.15,
+  "seed": 42,
+  "global_q": 0.995,
+  "spec_q": 0.9985,
+  "global_threshold": 0.17804932594299316,
+  "specialist_thresholds": {
+    "c2_tasking_beacon": 1.013364315032959,
+    "exfiltration": -0.5957913398742676,
+    "lateral_movement": -0.45886659622192383
+  },
+  "cal_benign": 229450,
+  "cal_union_far": 0.0025495750708215297,
+  "train": [
+    "ent/benignTLS1/span",
+    "ent/benignTLS1/erspan",
+    "ent/benignTLS2/span",
+    "ent/benignTLS2/erspan",
+    "ent/benignTLS3/span",
+    "ent/benignTLS3/erspan",
+    "ent/benignHeavy1/span",
+    "ent/benignHeavy1/erspan",
+    "ent/entA/span",
+    "ent/entA/erspan",
+    "ent/entB/span",
+    "ent/entB/erspan",
+    "ent/entC/span",
+    "ent/entC/erspan",
+    "ent/entD/span",
+    "ent/entD/erspan",
+    "ent/entE_art_audit/span",
+    "ent/entE_art_audit/erspan",
+    "ent/entE_breach1/span",
+    "ent/entE_breach1/erspan",
+    "ent/entE_breach2/span",
+    "ent/entE_breach2/erspan",
+    "ent/entE_caldera_audit/span",
+    "ent/entE_caldera_audit/erspan",
+    "ent/entE_dyn_atk1_ws23/span",
+    "ent/entE_dyn_atk1_ws23/erspan",
+    "ent/entE_full_caldera_atk2_ws26/span",
+    "ent/entE_full_caldera_atk2_ws26/erspan",
+    "ent/pilot1/span",
+    "ent/pilot1/erspan",
+    "ent/entSim_1M_10to1/span",
+    "ent/entSim_1M_10to1/erspan",
+    "ent/entSim_C2_all/span",
+    "ent/entSim_C2_all/erspan",
+    "ent/netTrain1/span",
+    "ent/netTrain1/erspan"
+  ],
+  "prod_train": [
+    "prodbenign/win/w0734.csv",
+    "prodbenign/win/w0745.csv"
+  ],
+  "prod_cal": [
+    "prodbenign/win/w0800.csv"
+  ],
+  "prod_host_cap": 1000,
+  "focus_runs": [
+    "netTrain1"
+  ],
+  "focus_share": 0.5,
+  "anc_sidecar": "ent/anc8"
+}
