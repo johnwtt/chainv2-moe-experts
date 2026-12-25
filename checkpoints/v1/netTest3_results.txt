@@ -1,0 +1,57 @@
+===== v10i span netTest3: FAR 0.0003 (18/66263)
+  benign alerts by family {'recon_scan': 8, 'c2_tasking_beacon': 7, 'exfiltration': 2, 'lateral_movement': 1}
+  per flow: macro-F1 0.992  mean recall(attack) 0.996  min F1 0.973
+    benign n=66263 P1.00 R1.00 F1.00 | c2_tasking_b n=572 P0.99 R1.00 F0.99 | exfiltration n=1750 P1.00 R0.99 F1.00 | lateral_move n=184 P0.96 R0.99 F0.97 | recon_scan n=4938 P1.00 R1.00 F1.00
+  per incident host x 15 min: macro-F1 0.969  mean recall(attack) 0.985  min F1 0.923
+    benign n=144 P1.00 R0.99 F0.99 | c2_tasking_b n=148 P0.99 R1.00 F0.99 | exfiltration n=33 P1.00 R0.94 F0.97 | lateral_move n=36 P0.86 R1.00 F0.92 | recon_scan n=30 P0.94 R1.00 F0.97
+                                      n  any  right  flow_recall
+family            unseen variant                                
+c2_tasking_beacon False  C2 channel  90  1.0    1.0         1.00
+                         idle        30  1.0    1.0         1.00
+exfiltration      False  dns          5  1.0    1.0         1.00
+                         http         5  1.0    1.0         0.99
+                         https        5  1.0    1.0         0.98
+                         scp          5  1.0    1.0         1.00
+                  True   c2upload     5  1.0    1.0         1.00
+                         pyput        5  1.0    1.0         1.00
+lateral_movement  False  pivot        8  1.0    1.0         0.95
+                         push         7  1.0    1.0         1.00
+                         ssh          8  1.0    1.0         1.00
+                  True   tarssh       7  1.0    1.0         1.00
+recon_scan        False  ncsweep      8  1.0    1.0         1.00
+                         nmap         8  1.0    1.0         1.00
+                         webenum      7  1.0    1.0         1.00
+                  True   pyscan       7  1.0    1.0         1.00
+          n  any  right
+unseen                 
+False   186  1.0    1.0
+True     24  1.0    1.0
+
+===== v10i erspan netTest3: FAR 0.0002 (12/66276)
+  benign alerts by family {'recon_scan': 8, 'c2_tasking_beacon': 2, 'exfiltration': 2}
+  per flow: macro-F1 0.994  mean recall(attack) 0.996  min F1 0.978
+    benign n=66276 P1.00 R1.00 F1.00 | c2_tasking_b n=572 P1.00 R1.00 F1.00 | exfiltration n=1750 P1.00 R0.99 F1.00 | lateral_move n=184 P0.97 R0.99 F0.98 | recon_scan n=4938 P1.00 R1.00 F1.00
+  per incident host x 15 min: macro-F1 0.974  mean recall(attack) 0.983  min F1 0.935
+    benign n=172 P0.99 R1.00 F1.00 | c2_tasking_b n=149 P1.00 R0.99 F1.00 | exfiltration n=33 P1.00 R0.94 F0.97 | lateral_move n=36 P0.88 R1.00 F0.94 | recon_scan n=34 P0.94 R1.00 F0.97
+                                      n  any  right  flow_recall
+family            unseen variant                                
+c2_tasking_beacon False  C2 channel  90  1.0    1.0         1.00
+                         idle        30  1.0    1.0         1.00
+exfiltration      False  dns          5  1.0    1.0         1.00
+                         http         5  1.0    1.0         0.99
+                         https        5  1.0    1.0         1.00
+                         scp          5  1.0    1.0         1.00
+                  True   c2upload     5  1.0    1.0         1.00
+                         pyput        5  1.0    1.0         1.00
+lateral_movement  False  pivot        8  1.0    1.0         0.95
+                         push         7  1.0    1.0         1.00
+                         ssh          8  1.0    1.0         1.00
+                  True   tarssh       7  1.0    1.0         1.00
+recon_scan        False  ncsweep      8  1.0    1.0         1.00
+                         nmap         8  1.0    1.0         1.00
+                         webenum      7  1.0    1.0         1.00
+                  True   pyscan       7  1.0    1.0         1.00
+          n  any  right
+unseen                 
+False   186  1.0    1.0
+True     24  1.0    1.0

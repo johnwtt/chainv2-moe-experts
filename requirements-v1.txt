@@ -1,0 +1,10 @@
+# Versions the V1 checkpoint was trained and tested with (Python 3.12). Keep transformers at 4.48.3:
+# ent_hist.fix_padding_nan patches the ModernBERT attention mask of that version.
+torch==2.4.1
+transformers==4.48.3
+tokenizers==0.21.0
+numpy==2.5.3
+pandas==3.0.5
+scipy==1.18.1
+scikit-learn==1.9.1
+lightgbm==4.7.0

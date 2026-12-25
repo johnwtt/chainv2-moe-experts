@@ -32,6 +32,39 @@ Calibrated strictly on held-out training benign (`241,894` flows, `--mitigate --
 
 V3 (`--specialists c2_tasking_beacon exfiltration exploitation lateral_movement --extra-attack-caps capR8 capR9 --clean-cal --attack-per-batch 24 --edr-dropout 0.10`) targets `>= 80%` on both `c2_tasking_beacon` and `exploitation`.
 
+## V1 Checkpoint: Flow History (`v1.0.0` Release)
+
+**Recommended checkpoint. It replaces the `v2.0.0`, `v4.0.0` and `v9.0.0` releases, although its version number is lower.** Deployment on Linux: [DEPLOY_LINUX_V1.md](DEPLOY_LINUX_V1.md).
+
+V1 (called v10i in the code and result files) gives ModernBERT-base + ChainMoE the recent flow history of each flow: up to 6 earlier flows opened by an ancestor process and the 10 latest flows of the same host (`scripts/ent_hist.py`). It is trained on real Caldera operations (`netTrain1`, `netTrain2`) and production benign traffic. It needs no ancestor gate.
+
+FAR is per flow; F1 and recall are per host x 15 minutes. The thresholds were fixed before `netTest3` and `netRed1` were scored.
+
+| Test | Feed | FAR | Mean recall | Macro-F1 | C2 F1 | Exfil F1 | Recon F1 | Lateral F1 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| `netTest3`, 120 incidents | `span` | 0.0003 | 0.985 | 0.969 | 0.99 | 0.97 | 0.97 | 0.92 |
+| `netTest3`, 120 incidents | `erspan` | 0.0002 | 0.983 | 0.974 | 1.00 | 0.97 | 0.97 | 0.94 |
+| `netRed1`, 56 incidents, unseen techniques | `span` | 0.0002 | 0.836 | 0.870 | 0.98 | 0.71 | 0.81 | 0.86 |
+| `netRed1`, 56 incidents, unseen techniques | `erspan` | 0.0001 | 0.811 | 0.865 | 0.98 | 0.71 | 0.81 | 0.83 |
+
+`netRed1` uses 13 slower or stealthier techniques that are not in the training data (`scripts/ent_red.py`). V1 raised an alert on 51 of the 56 incidents on `span` and 50 on `erspan`, with the right family on 47 and 46. Per technique: [netRed1_results.txt](checkpoints/v1/netRed1_results.txt), [netTest3_results.txt](checkpoints/v1/netTest3_results.txt).
+
+Limits:
+
+- On `netRed1` exfiltration F1 is below the 0.80 target. DNS drip exfiltration is the weakest technique: 2 of 4 incidents raised an alert.
+- On the unseen techniques the model finds the incident but not every flow: it flags 6% of the slow-scan flows and 11 to 14% of the SOCKS-pivot flows.
+- Without EDR data lateral movement drops to F1 0.65 (`netTest1` + `netTest2`, `span`) and FAR rises to 0.0010.
+- Production FAR was below 0.0001 (2 alerts in 20,833 sampled flows), on the same morning as the production training windows. Another day has not been tested. The same design without production benign in training had 6.7% false alarms there, so retrain on your own benign traffic.
+- All attack captures come from one lab and one generator. SYN scans and ICMP exfiltration through raw sockets were not tested, because the EDR reports no connection for them.
+- Alert floor 4.0 was chosen on `netTest1` and `netTest2`; scores on those two runs are not independent.
+- The capture generator is not in the repository because it contains lab passwords. `tests/test_ent_safe_sim.py` needs it and cannot run without it.
+
+```bash
+gh release download v1.0.0 -R johnwtt/chainv2-moe-experts
+sha256sum -c SHA256SUMS.txt
+tar -xzf chainmoe-v1-modernbert.tar.gz
+```
+
 ## V9 Checkpoint + Ancestor Gate (`v9.0.0` Release)
 
 **Intermediate checkpoint: it does not meet the per-incident F1 target (macro-F1 > 0.80, every class >= 0.80).**
@@ -55,7 +88,7 @@ Limits:
 - The gate does nothing without EDR, and it hides scans that a person starts by hand on a workstation.
 - Production FAR is about 0.0005 (weighted, without the gate), on the same morning as the production training windows, so it is not an independent check.
 - Weights alone are not enough: set `ANC_SIDECAR` to the output directory of `scripts/edr_anc_deep.py`. `score_caps.py` reads the path from `policy.json`.
-- The scripts need lab modules that are not in this repository (`ent_bert`, `ent_chainmoe`, `mldb`, `edr_context`, `edr_join`, `ent_label`). The capture generator is left out because it contains lab passwords.
+- The lab modules that the scripts need were added with V1. The capture generator is left out because it contains lab passwords.
 
 ```bash
 gh release download v9.0.0 -R johnwtt/chainv2-moe-experts -p "chainmoe-v9-modernbert.tar.gz"

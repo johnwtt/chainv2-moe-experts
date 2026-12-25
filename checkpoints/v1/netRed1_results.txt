@@ -1,0 +1,54 @@
+
+===== v10i span netRed1: FAR 0.0002 (3/17960)
+  benign alerts by family {'c2_tasking_beacon': 2, 'lateral_movement': 1}
+  per flow: macro-F1 0.673  mean recall(attack) 0.499  min F1 0.340
+    benign n=17960 P0.97 R1.00 F0.99 | c2_tasking_b n=519 P1.00 R0.93 F0.96 | exfiltration n=203 P0.49 R0.26 F0.34 | lateral_move n=65 P0.76 R0.48 F0.58 | recon_scan n=531 P0.97 R0.33 F0.49
+  per incident host x 15 min: macro-F1 0.870  mean recall(attack) 0.836  min F1 0.714
+    benign n=54 P1.00 R0.96 F0.98 | c2_tasking_b n=41 P0.95 R1.00 F0.98 | exfiltration n=14 P0.71 R0.71 F0.71 | lateral_move n=19 P0.89 R0.84 F0.86 | recon_scan n=14 P0.85 R0.79 F0.81
+                                      n   any  right  flow_recall
+family            unseen variant                                 
+c2_tasking_beacon False  C2 channel  48  1.00   1.00         0.99
+                  True   lowslow      8  1.00   1.00         0.78
+exfiltration      True   dnsdrip      4  0.50   0.25         0.10
+                         drip         4  0.75   0.75         0.39
+                         orphanexf    4  1.00   1.00         0.50
+                         stream       4  0.75   0.75         0.75
+lateral_movement  True   mux          4  1.00   1.00         0.88
+                         orphanssh    4  1.00   1.00         0.88
+                         slowssh      4  0.75   0.75         0.56
+                         socks        4  1.00   1.00         0.14
+recon_scan        True   dnsrecon     4  1.00   0.50         0.40
+                         orphanscan   4  1.00   1.00         0.77
+                         slowscan     4  1.00   0.75         0.06
+                         webslow      4  1.00   1.00         0.56
+         n    any  right
+unseen                  
+False   48  1.000  1.000
+True    56  0.911  0.839
+
+===== v10i erspan netRed1: FAR 0.0001 (2/17960)
+  benign alerts by family {'lateral_movement': 1, 'c2_tasking_beacon': 1}
+  per flow: macro-F1 0.663  mean recall(attack) 0.486  min F1 0.296
+    benign n=17960 P0.97 R1.00 F0.99 | c2_tasking_b n=519 P1.00 R0.93 F0.96 | exfiltration n=203 P0.45 R0.22 F0.30 | lateral_move n=65 P0.77 R0.46 F0.58 | recon_scan n=531 P0.97 R0.33 F0.50
+  per incident host x 15 min: macro-F1 0.865  mean recall(attack) 0.811  min F1 0.714
+    benign n=60 P0.97 R1.00 F0.98 | c2_tasking_b n=44 P1.00 R0.95 F0.98 | exfiltration n=14 P0.71 R0.71 F0.71 | lateral_move n=19 P0.88 R0.79 F0.83 | recon_scan n=14 P0.85 R0.79 F0.81
+                                      n   any  right  flow_recall
+family            unseen variant                                 
+c2_tasking_beacon False  C2 channel  48  1.00   1.00         0.99
+                  True   lowslow      8  1.00   1.00         0.78
+exfiltration      True   dnsdrip      4  0.50   0.25         0.10
+                         drip         4  0.75   0.75         0.36
+                         orphanexf    4  1.00   1.00         0.38
+                         stream       4  0.75   0.75         0.75
+lateral_movement  True   mux          4  1.00   1.00         0.88
+                         orphanssh    4  1.00   1.00         0.88
+                         slowssh      4  0.75   0.75         0.56
+                         socks        4  0.75   0.75         0.11
+recon_scan        True   dnsrecon     4  1.00   0.50         0.40
+                         orphanscan   4  1.00   1.00         0.77
+                         slowscan     4  1.00   0.75         0.06
+                         webslow      4  1.00   1.00         0.57
+         n    any  right
+unseen                  
+False   48  1.000  1.000
+True    56  0.893  0.821

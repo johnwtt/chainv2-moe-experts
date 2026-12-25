@@ -32,7 +32,8 @@ def attack_keys(x):
     t0, t1 = x["t0"] - 2, x["t1"] + 5
     ev, tr = L.socket_events(t0, t1), L.process_tree(t0, t1)
     implant, launcher = x.get("implant_pid") or -1, x["launcher_pid"]
-    below = tr.descendants([implant], t0, t1)
+    extra = x.get("extra_roots", [])   # ability processes that re-parented away from the implant (ent_red.py)
+    below = tr.descendants([implant, *extra], t0, t1) | set(extra)
     c2 = ({implant, launcher} | tr.descendants([launcher], t0, t1)) - below
     kids = sorted(below)
     ops = L.attack_events(kids, ev, tr, t0, t1)[1] - c2 if kids else set()
