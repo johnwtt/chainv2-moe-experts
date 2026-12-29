@@ -19,13 +19,16 @@ Check the driver first: `nvidia-smi`.
 ```bash
 sudo apt-get update && sudo apt-get install -y git gh python3-venv
 sudo install -d -o "$USER" /opt/chainmoe-v1
-gh repo clone johnwtt/chainv2-moe-experts /opt/chainmoe-v1 -- --branch v1.0.0
+gh repo clone johnwtt/chainv2-moe-experts /opt/chainmoe-v1 -- --branch release/v1
 cd /opt/chainmoe-v1
 python3 -m venv .venv
 . .venv/bin/activate
 pip install torch==2.4.1 --index-url https://download.pytorch.org/whl/cu121
 pip install -r requirements-v1.txt
 ```
+
+Use the branch `release/v1`, not the tag `v1.0.0`: the tag lacks files that `scripts/v10.py` imports and stops with
+`ModuleNotFoundError: No module named 'run_local_4seen_gnngate'`. The checkpoint is the same.
 
 These are the versions of the lab environment in which V1 was tested. The install commands themselves have not been run on a
 fresh machine yet.

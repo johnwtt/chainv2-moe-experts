@@ -65,6 +65,15 @@ sha256sum -c SHA256SUMS.txt
 tar -xzf chainmoe-v1-modernbert.tar.gz
 ```
 
+### Files from the earlier GraphIDS model and ARP extraction
+
+`scripts/v10.py` imports older evaluation helpers (`bert_v2_eval.py`, `eval_round2.py`, `lab_detect.py`), and these import the files of our earlier GNN-gate + CNN detector. V1 does not run that detector, but it does not start without the files. The tag `v1.0.0` lacks them; the branch `release/v1` has them.
+
+- `scripts/run_local_4seen_gnngate.py`: training and evaluation of the GNN-gate + CNN detector. Its data and output paths are those of the lab server.
+- `scripts/train_full_dataset_ensemble.py`, `scripts/models/ensemble_cnn_gnn.py`: its CNN and prototype classifier.
+- `scripts/models/graphids.py`: graph layers from [GraphIDS](https://github.com/lorenzo9uerra/GraphIDS), modified, Apache License 2.0 (`scripts/models/LICENSE.graphids`).
+- `scripts/pcap2arp.py`: ARP records per source MAC and 10 s window from a switch mirror capture (requests, replies, gratuitous ARP, unsolicited replies, targets, conflicts), because NetFlow has no ARP. V1 does not use these records as input. Usage: `python3 scripts/pcap2arp.py capture.pcap scenarios.csv out_arp.csv`.
+
 ## V9 Checkpoint + Ancestor Gate (`v9.0.0` Release)
 
 **Intermediate checkpoint: it does not meet the per-incident F1 target (macro-F1 > 0.80, every class >= 0.80).**
