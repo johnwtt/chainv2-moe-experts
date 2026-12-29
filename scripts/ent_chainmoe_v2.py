@@ -42,9 +42,42 @@ from chainv2_moe.model import CLASSES, EXPERTS, SPECIALISTS
 from edr_experiment import gpu_guard
 
 
+def apply_anc_sidecar(df, cap):
+    """With env ANC_SIDECAR=<dir>, edr_anc_out comes from edr_anc_deep.py (ancestor walk of 8 levels, not 2)."""
+    d = os.environ.get("ANC_SIDECAR")
+    if not d:
+        return df
+    path = os.path.join(d, cap.split("/")[1] + "_" + cap.split("/")[2] + ".npy")
+    if not os.path.exists(path):
+        print(f"ANC_SIDECAR missing for {cap}: edr_anc_out keeps its 2-level value", flush=True)
+        return df
+    a = np.load(path)
+    if len(a) != len(df):
+        raise ValueError(f"{path}: {len(a)} values for {len(df)} flows")
+    df["edr_anc_out"] = np.where(df["edr_seen"] == 1, a, -1).astype(np.int64)
+    return df
+
+
+def split_focus(fit, runs):
+    """(rows of the focus runs, the other rows)."""
+    m = fit["capture"].astype(str).str.split("/").str[0].isin(set(runs)).to_numpy()
+    return fit[m], fit[~m]
+
+
+def focus_rows(focus, attack_cap, share, rng):
+    """All benign rows of the focus runs, and their attack rows repeated until they are `share` of each family's
+    pool of attack_cap rows: a few hundred correctly labelled Caldera flows would otherwise drown in the
+    thousands of simulated ones."""
+    parts = [focus[focus["family"] == "benign"]]
+    for _, g in focus[focus["family"] != "benign"].groupby("family"):
+        n = int(attack_cap * share)
+        parts.append(g if len(g) >= n else g.iloc[rng.integers(0, len(g), n)])
+    return pd.concat(parts)
+
+
 def load_from_clickhouse(caps, provenance, use_long=True):
     """Load captures directly from ClickHouse idslab_ml.flows and add causal (+ long) context."""
-    parts = [TCH.load_capture(c, provenance) for c in caps]
+    parts = [apply_anc_sidecar(TCH.load_capture(c, provenance), c) for c in caps]
     df = pd.concat(parts, ignore_index=True)
     for c in df["capture"].unique():
         m = df["capture"] == c
@@ -78,6 +111,24 @@ def load_extra_attack_captures(caps, use_long=True):
     return pd.concat(parts, ignore_index=True) if parts else pd.DataFrame()
 
 
+def load_production_benign(paths, host_cap):
+    """Production windows as training rows. Context uses every flow; then each host is capped and the hosts
+    reserved for testing (prod_score.is_reserved_host) are removed."""
+    import prod_score as P
+    parts = []
+    for path in paths:
+        d = P.cap_hosts(P.read_window(path), host_cap)
+        parts.append(d[~P.is_reserved_host(d["IPV4_SRC_ADDR"])])
+    return pd.concat(parts, ignore_index=True).drop(columns="weight")
+
+
+def union_flags(probs, specs, g_thr, s_thrs):
+    flag = 1.0 - probs[:, CLASSES.index("benign")] >= g_thr
+    for f, t in s_thrs.items():
+        flag = flag | (specs[f] >= t)
+    return flag
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("out", type=Path)
@@ -102,6 +153,17 @@ def main():
                     help="Extra ClickHouse captures contributing attack-only rows (in CLASSES) to fit")
     ap.add_argument("--clean-cal", action="store_true",
                     help="Exclude dead-EDR captures (avg edr_seen < 0.05) from cal_benign")
+    ap.add_argument("--blank-edr-captures", nargs="*", default=[],
+                    help="capture prefixes whose EDR/lateral columns are set to 'no event' (e.g. ent/entSim): "
+                         "simulated runs with thin EDR coverage must not teach 'no EDR = that dataset'")
+    ap.add_argument("--focus-runs", nargs="*", default=[],
+                    help="run names whose benign rows are all kept and whose attack rows fill --focus-share of each family")
+    ap.add_argument("--focus-share", type=float, default=0.5)
+    ap.add_argument("--prod-train", nargs="*", default=[],
+                    help="production-benign NF-v2 CSV windows added to fit on top of --benign-n")
+    ap.add_argument("--prod-cal", nargs="*", default=[],
+                    help="production-benign CSV windows: every threshold must also hold on them")
+    ap.add_argument("--prod-host-cap", type=int, default=1000, help="max flows per source host and window")
     args = ap.parse_args()
 
     specialists = tuple(args.specialists)
@@ -126,6 +188,16 @@ def main():
 
     provenance = {}
     tr = load_from_clickhouse(args.train, provenance, use_long=args.long)
+    if args.blank_edr_captures:
+        from edr_context import EDR_COLS
+        from edr_lateral import LAT_COLS
+        pref = tuple(p.split("/", 1)[1] if p.startswith("ent/") else p for p in args.blank_edr_captures)
+        m = tr["capture"].astype(str).str.startswith(pref).to_numpy()
+        tr.loc[m, [c for c in EDR_COLS + LAT_COLS if c in tr]] = -1
+        for c in ("edr_seen", "edr_in_seen"):
+            if c in tr:
+                tr.loc[m, c] = 0
+        print(f"BLANK_EDR rows={int(m.sum())} prefixes={args.blank_edr_captures}", flush=True)
 
     fit, cal = B.holdout_split(tr, args.seed)
     del tr
@@ -137,7 +209,19 @@ def main():
             fit = pd.concat([fit, extra_att], ignore_index=True)
             del extra_att
             gc.collect()
-    fit = CM.sample_large(fit, args.benign_n, args.attack_cap, rng)
+    if args.focus_runs:
+        focus, fit = split_focus(fit, args.focus_runs)
+        fit = CM.sample_large(fit, args.benign_n, int(args.attack_cap * (1 - args.focus_share)), rng)
+        focus = focus_rows(focus, args.attack_cap, args.focus_share, rng)
+        print("FOCUS_COUNTS", focus["family"].value_counts().to_dict(), "distinct",
+              focus[~focus.index.duplicated()]["family"].value_counts().to_dict(), flush=True)
+        fit = pd.concat([fit, focus], ignore_index=True)
+    else:
+        fit = CM.sample_large(fit, args.benign_n, args.attack_cap, rng)
+    if args.prod_train:
+        pb = load_production_benign(args.prod_train, args.prod_host_cap)
+        print(f"PROD_TRAIN rows={len(pb)} hosts={pb['IPV4_SRC_ADDR'].nunique()}", flush=True)
+        fit = pd.concat([fit, pb], ignore_index=True)
     cb = cal[cal["family"] == "benign"].reset_index(drop=True)
     if args.clean_cal and "edr_seen" in cb.columns and "capture" in cb.columns:
         cap_edr = cb.groupby("capture")["edr_seen"].mean()
@@ -168,6 +252,16 @@ def main():
     cal_benign_n = len(cb)
     cal_p, cal_s = EV.infer_with_specialists(model, tok, cb, drop, device, specialists=specialists)
     g_thr, s_thrs, cal_far = EV.calibrate_union_thresholds(cal_p, cal_s, args.global_q, args.spec_q, specialists=specialists)
+    if args.prod_cal:
+        pc = load_production_benign(args.prod_cal, args.prod_host_cap)
+        pc_p, pc_s = EV.infer_with_specialists(model, tok, pc, drop, device, specialists=specialists)
+        pg, ps, _ = EV.calibrate_union_thresholds(pc_p, pc_s, args.global_q, args.spec_q, specialists=specialists)
+        print(f"PROD_CAL rows={len(pc)} lab_g={g_thr:.4f} prod_g={pg:.4f} lab_s={s_thrs} prod_s={ps}", flush=True)
+        g_thr, s_thrs = max(g_thr, pg), {f: max(s_thrs[f], ps[f]) for f in s_thrs}
+        cal_far = float(union_flags(cal_p, cal_s, g_thr, s_thrs).mean())
+        print(f"PROD_CAL union_far lab={cal_far:.4f} "
+              f"prod={union_flags(pc_p, pc_s, g_thr, s_thrs).mean():.4f}", flush=True)
+        del pc, pc_p, pc_s
     del cb, cal_p, cal_s
     gc.collect()
 
@@ -195,6 +289,12 @@ def main():
         "cal_benign": cal_benign_n,
         "cal_union_far": cal_far,
         "train": args.train,
+        "prod_train": args.prod_train,
+        "prod_cal": args.prod_cal,
+        "prod_host_cap": args.prod_host_cap,
+        "focus_runs": args.focus_runs,
+        "focus_share": args.focus_share,
+        "anc_sidecar": os.environ.get("ANC_SIDECAR", ""),
     }
     (ckpt / "policy.json").write_text(json.dumps(policy, indent=2))
     print(f"CHECKPOINT_SAVED {ckpt} cal_union_far={cal_far:.4f} g_thr={g_thr:.4f} s_thrs={s_thrs}", flush=True)
@@ -203,7 +303,22 @@ def main():
     for tc in args.test:
         tdf = load_from_clickhouse([tc], provenance, use_long=args.long)
         tp, ts = EV.infer_with_specialists(model, tok, tdf, drop, device, specialists=specialists)
-        rep = EV.score_dataset(tc, tdf, tp, ts, g_thr, s_thrs, specialists=specialists)
+        rep, flag, pred_fam = EV.score_dataset(tc, tdf, tp, ts, g_thr, s_thrs, specialists=specialists,
+                                               return_arrays=True)
+        dump = tdf[[c for c in ("IPV4_SRC_ADDR", "IPV4_DST_ADDR", "L4_DST_PORT", "PROTOCOL", "FLOW_START", "edr_seen")
+                    if c in tdf]].copy()
+        dump.insert(0, "family", tdf["family"].to_numpy())
+        dump["flag"], dump["pred_family"] = flag, pred_fam
+        dump["g_score"] = 1.0 - tp[:, classes.index("benign")]
+        for f in specialists:
+            dump[f"s_{f}"] = ts[f]
+        dump_path = f"{os.path.splitext(str(args.out))[0]}.{tc.split('/')[1]}_{tc.split('/')[2]}.scores.csv.gz"
+        # %.6g would round epoch seconds to ~3 h and break per-incident windows
+        if "FLOW_START" in dump:
+            dump["FLOW_START"] = dump["FLOW_START"].map("{:.3f}".format)
+        dump.to_csv(dump_path, index=False, float_format="%.6g")
+        rep["scores_csv"] = dump_path
+        print(f"SCORES_DUMPED {dump_path}", flush=True)
 
         def union_score_fn(frame):
             fp, fs = EV.infer_with_specialists(model, tok, frame, drop, device, specialists=specialists)
